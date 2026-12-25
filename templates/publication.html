@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="prose">
+<p class="mono">{{ page.extra.publication_id }} / {{ page.extra.publication_type }} / {{ page.date | default(value="Draft") }}</p>
+<h1>{{ page.title }}</h1>
+<p>{{ page.extra.author }} · Revision {{ page.extra.revision }}</p>
+<p class="lead">{{ page.description }}</p>
+{% if page.extra.experiment %}{% set study = get_page(path="research/" ~ page.extra.experiment ~ "/index.md") %}<a href="{{ study.path }}">EXP–{{ study.extra.accession }} · {{ study.title }}</a>{% endif %}
+{% if page.extra.external_url %}<p><a class="out" href="{{ page.extra.external_url }}">Read original publication</a></p>{% endif %}
+{% if page.toc %}<nav aria-label="Contents"><h2>Contents</h2>{% for h in page.toc %}<a href="#{{ h.id }}">{{ h.title }}</a><br>{% endfor %}</nav>{% endif %}
+{{ page.content | safe }}
+{% if page.extra.history %}<h2>Revision history</h2><ol>{% for note in page.extra.history %}<li>{{ note }}</li>{% endfor %}</ol>{% endif %}
+</article>
+{% endblock main %}

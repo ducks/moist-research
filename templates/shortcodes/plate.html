@@ -1,0 +1,7 @@
+{% set catalog = load_data(path="static/research.json") %}
+{% for study in catalog.experiments %}
+{% if study.slug == experiment and study.figure.figure_asset %}
+{% set fig = study.figure %}
+{% include "components/figure.html" %}
+{% endif %}
+{% endfor %}

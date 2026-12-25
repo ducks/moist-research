@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Departments</h1>
+{% for key, dept in departments %}
+<section id="{{ key }}" class="department"><h2>Department of {{ dept.name }}</h2>
+<p>{{ dept.description }}</p>
+{% for item in research.pages %}{% if item.extra.department == key %}<a href="{{ item.path }}">EXP–{{ item.extra.accession }} &nbsp; {{ item.title }}</a>{% endif %}{% endfor %}
+</section>
+{% endfor %}
+{% endblock main %}

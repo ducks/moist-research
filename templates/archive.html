@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Research</h1><p class="lead">{{ section.description }}</p>
+<form hidden role="search">
+<label>Search<input type="search" name="q"></label>
+<label>Status<select name="status"><option value="">All research</option>
+{% for key, name in statuses %}<option value="{{ key }}">{{ name }}</option>{% endfor %}</select></label>
+<label>Department<select name="dept"><option value="">All departments</option>
+{% for key, dept in departments %}<option value="{{ key }}">{{ dept.name }}</option>{% endfor %}</select></label>
+<button type="reset">Clear</button></form>
+<p id="empty" hidden role="status">No corresponding research was located.<br>This may warrant further investigation.</p>
+{% include "components/rows.html" %}
+{% endblock main %}

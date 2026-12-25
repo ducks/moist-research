@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block main %}
+{% set x = page.extra %}
+<a class="back" href="/research/">← Research index</a>
+<article>
+<div class="record">
+<div>
+<p class="mono">EXP–{{ x.accession }} &nbsp; / &nbsp; {{ statuses[x.status] }}</p>
+<h1>{{ page.title }}</h1>
+<p class="lead">{{ page.description }}</p>
+{% if x.application_url and not x.application_available %}<p class="availability">{{ x.summary }}</p>{% endif %}
+<dl>
+<dt>Department</dt><dd><a href="/departments/#{{ x.department }}">{{ departments[x.department].name }}</a></dd>
+<dt>Question</dt><dd>{{ x.question }}</dd>
+<dt>Finding</dt><dd>{{ x.finding }}</dd>
+{% for key in ["authors","start_date","updated","completed","revision","source_notes"] %}{% if x[key] %}<dt>{{ key | replace(from="_",to=" ") }}</dt><dd>{% if key == "authors" %}{{ x[key] | join(sep=", ") }}{% else %}{{ x[key] }}{% endif %}</dd>{% endif %}{% endfor %}
+</dl>
+{% if x.application_available %}<a class="button out" href="{{ x.application_url }}">{{ x.application_label }}</a>{% endif %}
+{% if x.project_url %}<a class="button out" href="{{ x.project_url }}">Project website</a>{% endif %}
+{% if x.repository_url %}<a class="button out" href="{{ x.repository_url }}">Source code</a>{% endif %}
+{% if x.documentation_url %}<a class="button out" href="{{ x.documentation_url }}">Documentation</a>{% endif %}
+</div>
+{% if x.figure_asset %}{% set fig = x %}{% include "components/figure.html" %}{% endif %}
+</div>
+<div class="prose">{{ page.content | safe }}
+{% if x.related %}<h2>Related research</h2>{% for slug in x.related %}{% set other = get_page(path="research/" ~ slug ~ "/index.md") %}<a href="{{ other.path }}">EXP–{{ other.extra.accession }} · {{ other.title }}</a><br>{% endfor %}{% endif %}
+{% for entry in publications.pages %}{% if entry.extra.experiment == page.slug %}{% include "components/publication.html" %}{% endif %}{% endfor %}
+</div>
+</article>
+<nav class="pager" aria-label="Adjacent research">
+{% for item in research.pages %}{% if item.path == page.path %}
+{% if not loop.first %}{% set idx = loop.index0 - 1 %}{% set prev = research.pages[idx] %}<a href="{{ prev.path }}">← {{ prev.extra.accession }} {{ prev.title }}</a>{% endif %}
+{% if not loop.last %}{% set next = research.pages[loop.index] %}<a rel="next" href="{{ next.path }}">{{ next.extra.accession }} {{ next.title }} →</a>{% endif %}
+{% endif %}{% endfor %}
+</nav>
+{% endblock main %}

@@ -1,0 +1,28 @@
+# Drawing office
+
+The master PNGs in assets/source/ were generated with OpenAI image generation. These are conceptual drawings. Neither the lamp nor any machine is a manufacturer’s specification. The lamp measurement text is separate in static/illustrations/dimensions.svg. Edit that SVG against the 700 × 467 reference coordinates.
+
+| Figure | Master stem | Subject |
+| --- | --- | --- |
+| 01 | enlightenment | Articulated desk lamp |
+| 02 | zoned | Isometric urban block |
+| 03 | showrunner | Television production set |
+| 04 | scrapyard | Exploded rack server |
+| 05 | high-inference | Botanical classification and neural network |
+| 06 | return-on-inference | Mechanical adding machine |
+| 07 | nixify | Exploded storage layers |
+| 08 | ollo | Autonomous computing apparatus |
+
+## Production procedure
+
+1. Produce a landscape 3:2 plate at least 1536 × 1024. Use a white field, blue copperplate contours, cross-hatching, stippled shade, visible fasteners and sparse dimension lines. Limit yellow to one active detail. Avoid generated labels. Keep masters separate from web exports.
+2. Save assets/source/SLUG.png. Run make optimize. ImageMagick fits the drawing to 1536 × 1024 and 750 × 500 and writes WebP at quality 89. CSS multiply compositing lets white paper take the page color. Inspect edges against paper at both sizes.
+3. Set figure_number, figure_title, figure_asset and figure_alt. The path is relative to static/. Optional fields include annotations, width, height, caption, credit and detail. Use SVG overlays with a matching aspect ratio. For an authored SVG plate specify its native width and height.
+4. Run make check and make screenshots. Check the record, the hover preview and keyboard focus. Unillustrated records retain the default homepage figure. The preview decodes on demand and discards stale requests.
+
+To embed a catalog plate in an article use these two Tera directives on separate lines with empty lines around the block.
+
+```
+{% set experiment = "zoned" %}
+{% include "shortcodes/plate.html" %}
+```

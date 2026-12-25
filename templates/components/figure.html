@@ -1,0 +1,7 @@
+<figure>
+<div class="drawing">
+<img class="plate" width="{{ fig.width | default(value=1536) }}" height="{{ fig.height | default(value=1024) }}" {% if deferred %}src="/icons/waves.svg" data-{% endif %}src="/{{ fig.figure_asset }}" {% if ".webp" in fig.figure_asset %}{% if deferred %}data-{% endif %}srcset="/{{ fig.figure_asset | replace(from='.webp',to='-small.webp') }} 750w, /{{ fig.figure_asset }} 1536w" {% if deferred %}data-{% endif %}sizes="(max-width: 700px) 94vw, 47vw"{% endif %} alt="{{ fig.figure_alt }}" fetchpriority="high">
+{% if fig.annotations %}<img class="annotations" {% if deferred %}src="/icons/waves.svg" data-{% endif %}src="/{{ fig.annotations }}" alt="">{% endif %}
+</div>
+<figcaption>Fig. {{ fig.figure_number }} &nbsp; {{ fig.figure_title }}{% if fig.caption %} · {{ fig.caption }}{% endif %}{% if fig.credit %} · {{ fig.credit }}{% endif %}{% if fig.detail %} · <a href="/{{ fig.detail }}">Detail</a>{% endif %}</figcaption>
+</figure>

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block main %}<h1>Publications</h1>
+{% for entry in publications.pages %}{% include "components/publication.html" %}{% else %}
+<p class="lead">No findings have been cleared for publication.<br>Research continues.</p>{% endfor %}
+{% endblock main %}

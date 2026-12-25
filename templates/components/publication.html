@@ -1,0 +1,3 @@
+<div class="entry"><p class="mono">{{ entry.extra.publication_id }} / {{ entry.extra.publication_type }} / {{ entry.date | default(value="Draft") }}</p>
+<h3><a href="{{ entry.path }}">{{ entry.title }}</a></h3><p>{{ entry.description }}</p>
+{% if entry.extra.experiment %}{% set study = get_page(path="research/" ~ entry.extra.experiment ~ "/index.md") %}<a href="{{ study.path }}">{{ study.title }}</a>{% endif %}</div>

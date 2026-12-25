@@ -1,0 +1,13 @@
+base_url = "https://research.getmoist.dev"
+title = "Moist Research"
+description = "An independent research lab in Portland, Oregon. Occasionally, our findings are useful."
+generate_feeds = false
+feed_filenames = ["atom.xml"]
+[extra]
+motto = "How hard can it be?"
+limit = 7
+fallback_plate = "enlightenment"
+github = "https://github.com/ducks"
+parent = "https://getmoist.dev/"
+personal = "https://jakegoldsborough.com/"
+goatcounter = ""

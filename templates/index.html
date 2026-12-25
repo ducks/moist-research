@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="hero">
+<div>
+<h1>How hard<br>can it be<span>?</span></h1>
+<p>An independent research lab in<br>Portland, Oregon.</p>
+<p>Occasionally, our findings are useful.</p>
+</div>
+<div id="preview">
+{% if featured and featured.extra.figure_asset %}{% set fig = featured.extra %}{% else %}{% set fig = get_page(path="research/" ~ config.extra.fallback_plate ~ "/index.md") | get(key="extra") %}{% endif %}
+{% include "components/figure.html" %}
+</div>
+</div>
+{% if featured %}
+<section class="feature">
+<div><div class="mono">EXP–{{ featured.extra.accession }} &nbsp; / &nbsp; Featured experiment</div>
+<h2><a href="{{ featured.path }}">{{ featured.title }}</a></h2>
+<p>{{ featured.extra.summary }}</p></div>
+{% if featured.extra.application_available %}
+<a class="button out" href="{{ featured.extra.application_url }}">{{ featured.extra.application_label }}</a>
+{% else %}<a class="button out" href="{{ featured.path }}">View experiment</a>{% endif %}
+</section>
+{% endif %}
+<section><div class="bar"><h2>Research index</h2><a class="out" href="/research/">View all</a></div>
+{% include "components/rows.html" %}</section>
+{% if publications.pages %}<section><div class="bar"><h2>Recent publications</h2><a class="out" href="/publications/">View all</a></div>
+{% for entry in publications.pages[:3] %}{% include "components/publication.html" %}{% endfor %}</section>{% endif %}
+{% endblock main %}

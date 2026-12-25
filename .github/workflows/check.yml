@@ -1,0 +1,42 @@
+name: Verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      browser:
+        description: Run Chromium and Firefox checks
+        type: boolean
+        default: true
+      release:
+        description: Build a downloadable static archive
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: make lint
+      - run: nix build
+      - run: cp -rL result public
+      - if: inputs.browser
+        run: |
+          node_modules/.bin/playwright install --with-deps chromium firefox
+          node tests/browser.mjs
+          BROWSER=firefox node tests/browser.mjs
+      - if: inputs.release
+        run: tar -czf moist-research.tar.gz -C public .
+      - if: inputs.release
+        uses: actions/upload-artifact@v4
+        with:
+          name: moist-research
+          path: moist-research.tar.gz

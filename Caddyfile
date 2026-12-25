@@ -1,0 +1,22 @@
+{
+	admin off
+}
+
+{$SITE_ADDRESS:research.getmoist.dev} {
+	root * {$SITE_ROOT:/srv/moist-research}
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self' {$ANALYTICS_ORIGIN:}; connect-src 'self' {$ANALYTICS_ORIGIN:}; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+	}
+	@assets path /fonts/* /illustrations/* /icons/* /js/* /main.css /social.png
+	header @assets Cache-Control "public, max-age=86400"
+	file_server
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+}

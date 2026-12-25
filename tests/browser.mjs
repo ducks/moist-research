@@ -1,0 +1,253 @@
+import { chromium, firefox } from "playwright";
+import AxeBuilder from "@axe-core/playwright";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+const server = spawn("python3", ["scripts/serve.py", "0"], {
+  stdio: ["ignore", "pipe", "ignore"],
+});
+const browserType = process.env.BROWSER === "firefox" ? firefox : chromium;
+let browser;
+try {
+  const baseURL = String((await once(server.stdout, "data"))[0]).trim();
+  browser = await browserType.launch();
+  const context = await browser.newContext({ baseURL });
+  const p = await context.newPage();
+  const errors = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  p.on("console", (msg) => {
+    if (msg.type() === "error" && !msg.text().includes("404"))
+      errors.push(msg.text());
+  });
+  p.on("response", (r) => {
+    if (r.status() >= 400 && !r.url().endsWith("/absent/"))
+      errors.push(r.url());
+  });
+  async function visit(path) {
+    await p.goto(path);
+    await p.evaluate(() => document.fonts.ready);
+  }
+  const output = "artifacts";
+  fs.mkdirSync(output, { recursive: true });
+  const shot = process.argv.includes("--screenshots");
+  async function fits() {
+    const width = await p.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    );
+    assert.ok(
+      width <= 1,
+      p.url() + " overflow " + width + " at " + p.viewportSize().width,
+    );
+  }
+  async function audit() {
+    const result = await new AxeBuilder({ page: p })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    assert.deepEqual(
+      result.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+      [],
+      p.url(),
+    );
+  }
+  await visit("/");
+  const initial = await p.evaluate(() =>
+    performance
+      .getEntriesByType("resource")
+      .map((r) => [r.name, r.transferSize]),
+  );
+  assert.equal(initial.filter(([url]) => url.includes("webp")).length, 1);
+  console.log(
+    "Homepage transfer including HTTP overhead",
+    initial.reduce((n, r) => n + r[1], 0) +
+      (await p.evaluate(
+        () => performance.getEntriesByType("navigation")[0].transferSize,
+      )),
+  );
+  if (shot) {
+    await p.setViewportSize({ width: 1200, height: 630 });
+    await p.addStyleTag({
+      content:
+        'header nav,main>section,footer{display:none!important} header:after{content:"research.getmoist.dev";font:20px Plex} .hero{padding-top:54px}',
+    });
+    await p.screenshot({ path: "static/social.png" });
+  }
+  for (const [width, height] of [
+    [1440, 1080],
+    [1440, 900],
+    [1280, 800],
+    [390, 844],
+    [375, 812],
+    [320, 680],
+    [768, 1024],
+    [1024, 800],
+    [1920, 1080],
+    [720, 450],
+  ]) {
+    await p.setViewportSize({ width, height });
+    await visit("/");
+    await fits();
+    assert.ok(
+      await p
+        .locator("h1")
+        .evaluate(
+          (el) =>
+            Math.round(
+              el.clientHeight / parseFloat(getComputedStyle(el).lineHeight),
+            ) === 2,
+        ),
+      "headline at " + width,
+    );
+    if (shot)
+      await p.screenshot({
+        path: output + "/home-" + width + "x" + height + ".png",
+      });
+    if (width === 1440 && height === 1080 && shot)
+      await p.screenshot({ path: output + "/homepage.png", fullPage: true });
+    if (width === 390) {
+      await p.locator('header a[href="/about/"]').click();
+      await p.waitForURL("**/about/");
+    }
+  }
+  await p.setViewportSize({ width: 1440, height: 1080 });
+  await visit("/");
+  const featured = p.locator(".feature");
+  if (await featured.count()) {
+    const action = await featured.locator(".button").getAttribute("href");
+    assert.ok(
+      action.startsWith("https://") ||
+        action === (await featured.locator("h2 a").getAttribute("href")),
+    );
+  }
+  await audit();
+  const initialPlate = await p.locator("#preview .plate").getAttribute("src");
+  const rows = p.locator(".rows li");
+  const expected = await rows.evaluateAll((items) =>
+    items.map(
+      (item) =>
+        item.querySelector("template")?.content.querySelector(".plate")?.dataset
+          .src,
+    ),
+  );
+  async function plate(src) {
+    await p.waitForFunction(
+      (path) =>
+        document
+          .querySelector("#preview figure:not([aria-hidden]) .plate")
+          ?.getAttribute("src") === path,
+      src || initialPlate,
+      { timeout: 4000 },
+    );
+  }
+  if (expected.length) {
+    await rows.first().hover();
+    await plate(expected[0]);
+    await p.mouse.move(0, 0);
+    await plate(initialPlate);
+    await rows.first().locator("a").focus();
+    await plate(expected[0]);
+    for (const src of expected.slice(1)) {
+      await p.keyboard.press("Tab");
+      await plate(src);
+    }
+    await p.locator(".brand").focus();
+    await plate(initialPlate);
+  }
+  await p.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(
+    await p
+      .locator("#preview figure:not([aria-hidden])")
+      .first()
+      .evaluate((el) => getComputedStyle(el).transitionDuration),
+    "0s",
+  );
+  await p.locator('header a[href="/research/"]').click();
+  await p.waitForSelector("form");
+  await audit();
+  await p.fill("input", "Zoned");
+  assert.equal(await p.locator("li:visible").count(), 1);
+  await p.reload();
+  assert.equal(await p.inputValue("input"), "Zoned");
+  await p.fill("input", "__unlisted_experiment__");
+  await p.selectOption("[name=status]", "suspended");
+  await p.waitForSelector("#empty");
+  await p.click("button");
+  await p.selectOption("[name=dept]", "synthetic-urbanism");
+  await p.locator("li:visible a").click();
+  await p.waitForURL("**/research/zoned/");
+  await audit();
+  await p.click("[rel=next]");
+  await p.waitForURL("**/research/showrunner/");
+  const catalog = JSON.parse(fs.readFileSync("public/research.json"));
+  for (const path of [
+    "/research/",
+    "/departments/",
+    "/publications/",
+    "/about/",
+    "/colophon/",
+    "/absent/",
+    ...catalog.experiments.map((x) => x.url),
+  ]) {
+    await visit(path);
+    if (
+      [
+        "/about/",
+        "/departments/",
+        "/colophon/",
+        "/publications/",
+        "/absent/",
+      ].includes(path)
+    )
+      await audit();
+    if (path === "/absent/")
+      assert.equal(await p.textContent("h1"), "Inconclusive.");
+    for (const width of [375, 768, 1440]) {
+      await p.setViewportSize({ width, height: 900 });
+      await fits();
+      if (
+        shot &&
+        width === 1440 &&
+        ["/research/", "/research/zoned/", "/about/"].includes(path)
+      )
+        await p.screenshot({
+          path: output + "/" + path.split("/").filter(Boolean).at(-1) + ".png",
+          fullPage: true,
+        });
+    }
+  }
+  // A 1440 × 900 display at 200% zoom has a 720 × 450 CSS viewport.
+  const zoomed = await browser.newPage({
+    baseURL,
+    viewport: { width: 720, height: 450 },
+    deviceScaleFactor: 2,
+  });
+  for (const route of ["/", "/research/", "/research/enlightenment/"]) {
+    await zoomed.goto(route);
+    await zoomed.evaluate(() => document.fonts.ready);
+    assert.ok(
+      await zoomed.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+  }
+  await zoomed.close();
+  const bare = await browser.newPage({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 390, height: 844 },
+  });
+  await bare.goto("/");
+  await bare.click('header a[href="/research/"]');
+  await bare.waitForURL("**/research/");
+  assert.equal(
+    await bare.locator(".rows li:visible").count(),
+    catalog.experiments.length,
+  );
+  await bare.locator(".rows a").first().click();
+  await bare.waitForURL("**/research/enlightenment/");
+  assert.deepEqual(errors, []);
+  console.log(browserType.name(), "checks passed");
+} finally {
+  await browser?.close();
+  server.kill();
+}

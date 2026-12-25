@@ -1,0 +1,8 @@
+/public/
+/result
+/node_modules/
+/artifacts/
+.DS_Store
+__pycache__/
+/static/atom.xml
+/static/research.json
