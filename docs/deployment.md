@@ -4,7 +4,7 @@
 
 Run make check and make release. The archive artifacts/moist-research.tar.gz contains the contents of public/ at its root. Alternatively run nix build on x86_64-linux and reference the resulting store directory. Both paths produce static documents. The base URL for canonical links is https://research.getmoist.dev.
 
-No target changes DNS, provisions a host, contacts an analytics service by default or publishes the site. GitHub Actions runs checks on pushes and pull requests. In a manual workflow run, select browser checks or the downloadable release archive as needed.
+Publish from main by manually running the Publish GitHub Pages workflow. It builds the verified Nix output and uploads only the static files. Pushes do not deploy. GitHub Actions runs checks on pushes and pull requests. In a manual workflow run, select browser checks or the downloadable release archive as needed.
 
 ## Caddy
 
