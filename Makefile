@@ -22,7 +22,7 @@ indexes: ## Derive JSON and Atom from validated metadata
 	python3 scripts/catalog.py --write
 
 dev: indexes ## Live reload on localhost (PORT=1111)
-	zola serve --output-dir artifacts/dev --port $(PORT) --extra-watch-path data
+	zola serve --force --output-dir artifacts/dev --port $(PORT) --extra-watch-path data
 
 serve: build ## Preview production files with the custom 404
 	python3 scripts/serve.py $(PORT)
