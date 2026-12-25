@@ -137,10 +137,11 @@ footer a:hover,
 .waves::before {
   content: "";
   display: block;
-  width: 200%;
+  width: 250%;
   height: 100%;
   background: var(--blue);
-  mask: url("/icons/waves.svg") left center / 50% 100% repeat-x;
+  mask: url("/icons/wave-strip.svg") center / 100% 100% no-repeat;
+  transform: translateX(-20%);
 }
 .signature .waves {
   width: 58px;
@@ -153,10 +154,10 @@ footer a:hover,
 }
 @keyframes wave {
   from {
-    transform: translateX(-25%);
+    transform: translateX(-40%);
   }
   to {
-    transform: translateX(0);
+    transform: translateX(-20%);
   }
 }
 header nav {
@@ -805,6 +806,7 @@ ol li::marker {
     mask: none;
     width: 100%;
     content: url("/icons/waves.svg");
+    transform: none;
     animation: none !important;
   }
 }

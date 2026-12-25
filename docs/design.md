@@ -8,7 +8,7 @@ The page measures 95% of the screen up to 1710 px. The 51/49 hero uses Inter 900
 
 ## Marks
 
-The masthead and footer use the same waves.svg as a repeating mask. On hover or keyboard focus it travels by one wavelength inside a fixed frame. Reduced motion keeps the mark stationary.
+The masthead and footer use one continuous wave-strip.svg mask with a full wavelength of overscan on each side to avoid tile seams. On hover or keyboard focus it travels by one wavelength inside a fixed frame. Reduced motion keeps the mark stationary.
 
 Use static/icons/lockup.svg for a portable full-color signature with outlined type. The website uses live type beside waves.svg. Use mono.svg for single-ink reproduction and reverse.svg on dark ink. The waves occupy an 80 × 52 box. Keep at least one wave of clear space. Preserve the aspect ratio. The standalone square favicon has additional vertical space. PNG exports are 16, 32 and 180 pixels.
 

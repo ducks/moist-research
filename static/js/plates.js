@@ -26,16 +26,14 @@ async function select(row) {
   const template = row?.querySelector("template");
   if (!template) return show(original);
   if (!loaded.has(row)) {
-    const figure = document.importNode(
-      template.content.firstElementChild,
-      true,
-    );
+    // Set final sources while the template is inert so decoding cannot race a placeholder load.
+    const figure = template.content.firstElementChild.cloneNode(true);
     for (const img of figure.querySelectorAll("img")) {
       if (img.dataset.sizes) img.sizes = img.dataset.sizes;
       if (img.dataset.srcset) img.srcset = img.dataset.srcset;
       img.src = img.dataset.src;
     }
-    loaded.set(row, figure);
+    loaded.set(row, document.importNode(figure, true));
   }
   const figure = loaded.get(row);
   try {
