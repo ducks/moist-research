@@ -111,6 +111,28 @@ try {
   }
   await p.setViewportSize({ width: 1440, height: 1080 });
   await visit("/");
+  const mark = p.locator(".brand .waves");
+  const motion = () =>
+    mark.evaluate((el) => getComputedStyle(el, "::before").animationName);
+  await mark.hover();
+  assert.equal(await motion(), "wave");
+  await p.mouse.move(0, 0);
+  assert.equal(await motion(), "none");
+  await p.keyboard.press("Tab");
+  await p.keyboard.press("Tab");
+  assert.equal(await motion(), "wave");
+  const theme = p.locator("#theme");
+  assert.equal(await p.locator("html").getAttribute("data-theme"), "dark");
+  await theme.focus();
+  await p.keyboard.press("Enter");
+  await visit("/research/");
+  assert.equal(await p.locator("html").getAttribute("data-theme"), "light");
+  await audit();
+  await visit("/");
+  if (shot) await p.screenshot({ path: output + "/paper.png" });
+  await theme.click();
+  await visit("/");
+  assert.equal(await p.locator("html").getAttribute("data-theme"), "dark");
   const featured = p.locator(".feature");
   if (await featured.count()) {
     const action = await featured.locator(".button").getAttribute("href");
@@ -154,6 +176,8 @@ try {
     await plate(initialPlate);
   }
   await p.emulateMedia({ reducedMotion: "reduce" });
+  await mark.hover();
+  assert.equal(await motion(), "none");
   assert.equal(
     await p
       .locator("#preview figure:not([aria-hidden])")
@@ -171,7 +195,7 @@ try {
   await p.fill("input", "__unlisted_experiment__");
   await p.selectOption("[name=status]", "suspended");
   await p.waitForSelector("#empty");
-  await p.click("button");
+  await p.click("button[type=reset]");
   await p.selectOption("[name=dept]", "synthetic-urbanism");
   await p.locator("li:visible a").click();
   await p.waitForURL("**/research/zoned/");

@@ -21,14 +21,15 @@
 {% endif %}
 {% set canonical = current_url | default(value=config.base_url ~ "/404.html") %}
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ title }}</title>
 <meta name="description" content="{{ description }}">
 <link rel="canonical" href="{{ canonical }}">
-<meta name="theme-color" content="#faf6eb">
+<meta name="theme-color" content="#10131b">
+<script src="/js/theme.js"></script>
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ canonical }}">
@@ -46,21 +47,43 @@
 {% if config.extra.goatcounter %}<script async data-goatcounter="{{ config.extra.goatcounter }}/count" src="{{ config.extra.goatcounter }}/count.js"></script>{% endif %}
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" class="ink-filter">
+  <defs>
+    <!-- White becomes transparent under screen blending. Separate yellow from the blue engraving. -->
+    <filter id="night-ink" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <!-- Extract ink density and yellow independently, clipping paper noise. -->
+      <feColorMatrix values="-1 0 0 0 .99
+                             1 0 -1 0 -.025
+                             0 0 0 0 0
+                             0 0 0 1 0"/>
+      <feColorMatrix values=".49 2.45 0 0 0
+                             .71 2.12 0 0 0
+                             1.16 .74 0 0 0
+                             0 0 0 1 0"/>
+    </filter>
+  </defs>
+</svg>
 <a class="skip" href="#main">Skip to content</a>
 <header>
-<a href="/" class="brand"><img src="/icons/waves.svg" width="80" height="52" alt="">Moist Research</a>
+<a href="/" class="brand"><span class="waves" aria-hidden="true"></span>Moist Research</a>
 <nav aria-label="Main">
 <a href="/research/">Research</a>
 <a href="/publications/">Publications</a>
 <a href="/about/">About</a>
 <a href="{{ config.extra.github }}" class="out">GitHub</a>
+<button type="button" id="theme" hidden aria-label="Switch to light mode">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+<path class="moon" d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/>
+</svg>
+</button>
 </nav>
 </header>
 <main id="main">
 {% block main %}{% endblock main %}
 </main>
 <footer>
-<div class="signature"><img src="/icons/waves.svg" alt="" width="58" height="38"><strong>Moist Research</strong>Portland, Oregon<br>A division of Moist.</div>
+<div class="signature"><span class="waves" aria-hidden="true"></span><strong>Moist Research</strong>Portland, Oregon<br>A division of Moist.</div>
 <nav aria-label="Institution"><a href="/research/">Research</a><a href="/departments/">Departments</a><a href="/publications/">Publications</a><a href="/about/">About</a><a href="/colophon/">Colophon</a></nav>
 <nav aria-label="Elsewhere"><a href="{{ config.extra.github }}" class="out">GitHub</a><a href="{{ config.extra.personal }}" class="out">Personal website</a><a href="{{ config.extra.parent }}" class="out">Moist</a><a href="/atom.xml">Atom feed</a><a href="/research.json">Catalog JSON</a></nav>
 <div class="end"><span>© {{ now() | date(format="%Y") }} Moist Research</span><span>How hard can it be?<sup>*</sup></span><small><sup>*</sup> Subsequent investigations have revealed varying degrees of difficulty.</small></div>

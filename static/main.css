@@ -13,6 +13,11 @@
   --paper: #faf6eb;
   --ink: #10100e;
   --blue: #1014d8;
+  --solid: #1014d8;
+  --muted: #49483f;
+  --highlight: #fff3aa;
+  --panel: #f1ecdf;
+  color-scheme: light;
   --yellow: #ffe86b;
   --rule: 3px solid var(--ink);
   --mono: Plex, monospace;
@@ -122,9 +127,37 @@ footer a:hover,
   letter-spacing: -0.05em;
   word-spacing: 0.03em;
 }
-.brand img {
+.waves {
+  display: block;
   width: 1.55em;
-  height: auto;
+  aspect-ratio: 80/52;
+  overflow: hidden;
+  flex: none;
+}
+.waves::before {
+  content: "";
+  display: block;
+  width: 200%;
+  height: 100%;
+  background: var(--blue);
+  mask: url("/icons/waves.svg") left center / 50% 100% repeat-x;
+}
+.signature .waves {
+  width: 58px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand:is(:hover, :focus-visible) .waves::before,
+  .signature .waves:hover::before {
+    animation: wave 1.15s linear infinite;
+  }
+}
+@keyframes wave {
+  from {
+    transform: translateX(-25%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 header nav {
   gap: 3vw;
@@ -230,7 +263,7 @@ figcaption {
   letter-spacing: 0.065em;
 }
 .feature {
-  background: var(--blue);
+  background: var(--solid);
   color: white;
   padding: calc(1.5 * var(--u)) calc(2.2 * var(--u));
   gap: 1em;
@@ -265,16 +298,16 @@ button {
 }
 .button:hover,
 button:hover {
-  background: var(--blue);
+  background: var(--solid);
   color: white;
-  border-color: var(--blue);
+  border-color: var(--solid);
 }
 .feature .button {
   font-size: clamp(1rem, 1.63vw, 1.84rem);
   white-space: nowrap;
 }
 .feature .button:hover {
-  color: var(--blue);
+  color: var(--solid);
   background: white;
   border-color: white;
 }
@@ -318,11 +351,11 @@ button:hover {
 .rows small {
   grid-column: 2/-1;
   margin-top: 0.48em;
-  color: #49483f;
+  color: var(--muted);
   font-size: 0.72em;
 }
 .rows a:is(:hover, :focus-visible) {
-  background: #fff3aa;
+  background: var(--highlight);
   color: var(--blue);
 }
 .number {
@@ -337,7 +370,6 @@ footer {
   gap: 2em;
   font-size: clamp(1rem, 1.26vw, 1.45rem);
 }
-.signature img,
 .signature strong,
 footer nav a {
   display: block;
@@ -478,7 +510,7 @@ pre {
 }
 pre {
   padding: 1em;
-  background: #f1ecdf;
+  background: var(--panel);
   font-size: 0.86em;
 }
 th,
@@ -500,9 +532,9 @@ ol li::marker {
   margin: 1em 0;
   background: linear-gradient(
     to right,
-    var(--paper) 25%,
-    var(--ink) 25% 50%,
-    var(--blue) 50% 75%,
+    #faf6eb 25%,
+    #10100e 25% 50%,
+    #1014d8 50% 75%,
     var(--yellow) 75%
   );
   border: 1px solid;
@@ -712,4 +744,67 @@ ol li::marker {
 }
 .availability {
   margin: -0.65em 0 1.4em;
+}
+.ink-filter {
+  position: absolute;
+}
+#theme {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+}
+#theme:hover {
+  color: var(--blue);
+}
+[data-theme="dark"] .moon,
+[data-theme="light"] .sun {
+  display: none;
+}
+@media screen {
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #10131b;
+    --ink: #faf6eb;
+    --blue: #8facff;
+    --solid: #2939ea;
+    --muted: #c0c6da;
+    --panel: #1e2433;
+    --highlight: #242e49;
+  }
+  [data-theme="dark"] .drawing {
+    filter: url(#night-ink);
+    mix-blend-mode: screen;
+  }
+  [data-theme="dark"] .specimen img {
+    background: #faf6eb;
+    padding: 0.5em;
+  }
+}
+@media (max-width: 700px) {
+  header {
+    position: relative;
+  }
+  #theme {
+    position: absolute;
+    right: 0;
+    top: calc(16px + min(4.5vw, 1.35rem) - 20px);
+  }
+  .brand {
+    width: fit-content;
+    font-size: min(8.6vw, 2.7rem);
+  }
+}
+
+@media print, (forced-colors: active) {
+  .waves::before {
+    mask: none;
+    width: 100%;
+    content: url("/icons/waves.svg");
+    animation: none !important;
+  }
 }
