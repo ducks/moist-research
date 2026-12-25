@@ -225,8 +225,21 @@ a:is(:hover, :focus-visible) .out::after {
 }
 #preview figure {
   grid-area: 1/1;
-  transition: opacity 0.19s;
+  background: var(--paper);
   align-self: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #preview .entering {
+    animation: plate-in 160ms ease-out;
+  }
+}
+@keyframes plate-in {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
 }
 figure {
   min-width: 0;
@@ -334,7 +347,7 @@ button:hover {
   display: grid;
   align-items: baseline;
   grid-template-columns: 6% 21% 44% 26% 3%;
-  padding: 0.61em 0;
+  padding: 0.61em 0.75em;
   line-height: 1.22;
 }
 .rows strong {
@@ -354,6 +367,9 @@ button:hover {
   margin-top: 0.48em;
   color: var(--muted);
   font-size: 0.72em;
+}
+.rows a:focus-visible {
+  outline-offset: -3px;
 }
 .rows a:is(:hover, :focus-visible) {
   background: var(--highlight);
@@ -635,7 +651,7 @@ ol li::marker {
   .rows a {
     grid-template-columns: 3em 1fr 1.5em;
     row-gap: 0.45em;
-    padding: 1em 0;
+    padding: 1em 0.65em;
   }
   .rows span:not(.number),
   .rows small {

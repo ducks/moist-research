@@ -160,10 +160,24 @@ try {
       src || initialPlate,
       { timeout: 4000 },
     );
+    assert.equal(await p.locator("#preview figure").count(), 1);
   }
   if (expected.length) {
     await rows.first().hover();
     await plate(expected[0]);
+    assert.ok(
+      await rows.first().evaluate((row) => {
+        const box = row.getBoundingClientRect();
+        return (
+          row.querySelector(".number").getBoundingClientRect().left -
+            box.left >=
+            8 &&
+          box.right - row.querySelector(".out").getBoundingClientRect().right >=
+            8
+        );
+      }),
+      "Keep both ends of the hovered row inside its highlight",
+    );
     await p.mouse.move(0, 0);
     await plate(initialPlate);
     await rows.first().locator("a").focus();
@@ -182,8 +196,8 @@ try {
     await p
       .locator("#preview figure:not([aria-hidden])")
       .first()
-      .evaluate((el) => getComputedStyle(el).transitionDuration),
-    "0s",
+      .evaluate((el) => getComputedStyle(el).animationName),
+    "none",
   );
   await p.locator('header a[href="/research/"]').click();
   await p.waitForSelector("form");

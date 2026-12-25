@@ -3,23 +3,12 @@ const original = preview.firstElementChild;
 const index = document.querySelector(".rows");
 let hovered,
   focused,
-  request = 0,
-  current = original;
+  request = 0;
 const loaded = new WeakMap();
 function show(next) {
-  if (current === next) return;
-  const previous = current;
-  current = next;
-  previous.setAttribute("aria-hidden", "true");
-  previous.style.opacity = 0;
-  next.removeAttribute("aria-hidden");
-  next.style.opacity = 0;
-  preview.append(next);
-  next.getBoundingClientRect();
-  next.style.opacity = 1;
-  setTimeout(() => {
-    if (current !== previous) previous.remove();
-  }, 220);
+  if (preview.firstElementChild === next) return;
+  next.classList.add("entering");
+  preview.replaceChildren(next);
 }
 async function select(row) {
   const id = ++request;
