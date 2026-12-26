@@ -27,7 +27,7 @@ with TemporaryDirectory() as tmp:
             path.write_text(path.read_text().replace("featured = true", "featured = false"))
     command("zola", "build")
     home = (work / "public/index.html").read_text()
-    assert 'class="feature"' in home and 'class="rows"' not in home
+    assert 'class="feature"' in home and 'class="cards"' not in home
     assert "Fixture Study" not in home
     primary = work / "content/research/enlightenment/index.md"
     primary.write_text(primary.read_text().replace("featured = false", "featured = true"))
