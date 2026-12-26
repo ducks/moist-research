@@ -3,7 +3,7 @@
 [bloodwork]
 enabled = true
 source = "https://ducks.github.io/bloodwork/"
-sha256 = "da98b07ba2a0d6d88e3479c41381246c4650534cc6546ecbc47449d01811c6fe"
+sha256 = "316a8da9860ffb93e8b361c29d34c0d0f753365bcf8fa08aa6eef229cab52972"
 
 [rattle]
 enabled = true
