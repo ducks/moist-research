@@ -12,6 +12,7 @@ The master PNGs in assets/source/ were generated with OpenAI image generation. T
 | 06 | return-on-inference | Mechanical adding machine |
 | 07 | nixify | Exploded storage layers |
 | 08 | ollo | Autonomous computing apparatus |
+| 09 | bloodwork | Blood Pressure pilot timings (authored directly in static/illustrations/bloodwork.svg at 1.4 px/ms) |
 
 ## Production procedure
 

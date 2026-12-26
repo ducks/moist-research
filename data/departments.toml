@@ -29,3 +29,7 @@ description = "Declarative operating systems and unconventional migration proced
 [autonomous-systems]
 name = "Autonomous Systems"
 description = "Self-hosted software agents and experimental computational systems."
+
+[experimental-software-engineering]
+name = "Experimental Software Engineering"
+description = "Programming languages, software correctness and the time spent waiting for a compiler."
