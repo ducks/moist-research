@@ -105,7 +105,7 @@ header {
 }
 header a,
 .bar a,
-.rows a,
+.cards a,
 footer a,
 .feature a,
 .button,
@@ -249,9 +249,7 @@ figure {
 }
 figcaption,
 .mono,
-.number,
 dt,
-.rows small,
 form label {
   font: 400 clamp(0.8rem, 1.18vw, 1.3rem)/1.4 var(--mono);
   text-transform: uppercase;
@@ -322,48 +320,65 @@ button:hover {
 .bar a {
   font-weight: 700;
 }
-.rows {
+.cards {
   list-style: none;
   padding: 0;
-  border-top: var(--rule);
-}
-.rows li {
-  border-bottom: 1px solid;
-}
-.rows a {
   display: grid;
-  align-items: baseline;
-  grid-template-columns: 6% 21% 44% 26% 3%;
-  padding: 0.61em 0.75em;
-  line-height: 1.22;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 1.6vw, 2rem);
 }
-.rows strong {
-  font-size: 1.25em;
-  letter-spacing: -0.035em;
+.cards a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(1rem, 1.8vw, 2rem);
+  border: 1px solid color-mix(in srgb, var(--ink) 48%, var(--paper));
 }
-.rows span,
-.rows strong {
-  padding-right: 0.7em;
+.card-top,
+.card-meta,
+.card-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
 }
-.rows i {
-  justify-self: end;
-  align-self: center;
-}
-.rows small {
-  grid-column: 2/-1;
-  margin-top: 0.48em;
-  color: var(--muted);
-  font-size: 0.72em;
-}
-.rows a:focus-visible {
-  outline-offset: -3px;
-}
-.rows a:is(:hover, :focus-visible) {
-  background: var(--highlight);
+.card-top {
   color: var(--blue);
 }
-.number {
-  font-size: 0.94em;
+.card-top .mono {
+  font-size: clamp(0.87rem, 1.15vw, 1.25rem);
+}
+.card-body {
+  flex: 1;
+  padding: 0.7em 0 1.15em;
+}
+.cards h2 {
+  font-size: clamp(1.8rem, 2.7vw, 3.1rem);
+  overflow-wrap: anywhere;
+}
+.cards p {
+  font-size: clamp(1rem, 1.32vw, 1.48rem);
+  margin-top: 0.6em;
+  line-height: 1.35;
+}
+.card-body .drawing {
+  flex: 0 0 40%;
+}
+.card-meta {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 26%, var(--paper));
+  padding-top: 1em;
+  color: var(--muted);
+  font-size: clamp(0.72rem, 0.92vw, 1rem);
+}
+.card-meta span:last-child {
+  white-space: nowrap;
+}
+.cards a:is(:hover, :focus-visible) {
+  border-color: var(--blue);
+  background: var(--highlight);
+}
+.cards a:is(:hover, :focus-visible) h2 {
+  color: var(--blue);
 }
 footer {
   margin: 4em 0 1.5em;
@@ -559,14 +574,25 @@ ol li::marker {
   header nav {
     gap: 2.3vw;
   }
-  .rows a {
-    grid-template-columns: 6% 23% 40% 27% 4%;
+  .card-meta {
+    flex-wrap: wrap;
+    gap: 0.35em 1em;
+  }
+  .card-body {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    justify-content: flex-end;
+  }
+  .card-body .drawing {
+    flex: auto;
+    width: 72%;
+    margin: auto;
+  }
+  form label {
+    min-width: 0;
   }
   .feature .button {
     padding: 0.75em;
-  }
-  form label {
-    min-width: 40%;
   }
 }
 @media (max-width: 700px) {
@@ -635,21 +661,22 @@ ol li::marker {
   .bar a {
     font-size: 0.95em;
   }
-  .rows a {
-    grid-template-columns: 3em 1fr 1.5em;
-    row-gap: 0.45em;
-    padding: 1em 0.65em;
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .rows span:not(.number),
-  .rows small {
-    grid-column: 2/-1;
+  .card-body {
+    flex-direction: row;
+    align-items: center;
   }
-  .rows i {
-    grid-column: 3;
-    grid-row: 1;
+  .card-body .drawing {
+    flex: 0 0 35%;
+    width: auto;
   }
-  .finding {
-    font-weight: 600;
+  .cards h2 {
+    font-size: clamp(1.55rem, 6.6vw, 2rem);
+  }
+  .card-meta {
+    font-size: 0.68rem;
   }
   footer {
     grid-template-columns: 1fr 1fr;
@@ -671,7 +698,28 @@ ol li::marker {
   }
   form {
     display: grid;
-    grid-template-columns: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 1.4em 0;
+    gap: 0.8em;
+  }
+  form label:first-child {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  form input {
+    padding-right: 4.8em;
+  }
+  form button {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    margin: 4px;
+    height: 2.5rem;
+    border: 0;
+    background: var(--panel);
+    color: var(--ink);
+    padding: 0 0.85em;
+    z-index: 1;
   }
   dl {
     grid-template-columns: auto;
@@ -683,6 +731,19 @@ ol li::marker {
   td,
   th {
     padding-right: 0.6em;
+  }
+}
+@media (max-width: 380px) {
+  .card-body {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .card-body .drawing {
+    width: 75%;
+    flex: auto;
+  }
+  form label:not(:first-child) {
+    grid-column: 1/-1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -718,7 +779,7 @@ ol li::marker {
   }
   figure,
   tr,
-  .rows li {
+  .cards li {
     break-inside: avoid;
   }
   h1,

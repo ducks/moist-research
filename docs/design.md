@@ -16,4 +16,4 @@ Run npm ci and node scripts/logo.mjs to regenerate paths from the pinned Inter B
 
 ## Verification
 
-Compare screenshots at 1440, 1280 and 375 px. Check the gap between the last letter and the drawing, the question mark, the black rule, the complete answer column and the caption baseline. The homepage pairs one featured experiment with its own plate. The research index keeps each question and finding on separate lines on mobile.
+Compare screenshots at 1440, 1280 and 375 px. Check the gap between the last letter and the drawing, the question mark, the black rule, the complete answer column and the caption baseline. The homepage pairs one featured experiment with its own plate. The research index uses two columns of illustrated cards and stacks them at 700 px. Each card links to the full record. Search includes the question and finding even though the card shows only the summary.

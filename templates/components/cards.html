@@ -1,0 +1,22 @@
+<ul class="cards">
+{% for item in research.pages %}
+{% set x = item.extra %}
+<li data-dept="{{ x.department }}" data-status="{{ x.status }}" data-search="{{ x.question }} {{ x.finding }}">
+<a href="{{ item.path }}">
+<div class="card-top"><span class="mono">EXP–{{ x.accession }}</span><i class="out" aria-hidden="true"></i></div>
+<div class="card-body">
+<div>
+<h2>{{ item.title }}</h2>
+<p>{{ x.summary }}</p>
+</div>
+{% if x.figure_asset %}
+<div class="drawing">
+<img class="plate" loading="lazy" width="{{ x.width | default(value=750) }}" height="{{ x.height | default(value=500) }}" src="/{{ x.figure_asset | replace(from='.webp',to='-small.webp') }}" alt="{{ x.figure_alt }}">
+</div>
+{% endif %}
+</div>
+<div class="card-meta mono"><span>{{ departments[x.department].name }}</span><span>{{ statuses[x.status] }}</span></div>
+</a>
+</li>
+{% endfor %}
+</ul>

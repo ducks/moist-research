@@ -147,7 +147,7 @@ try {
   for (const [i, record] of catalog.experiments.entries()) {
     await visit("/?sample=" + (i + 0.5) / catalog.experiments.length);
     assert.equal(await featured.count(), 1);
-    assert.equal(await p.locator(".rows").count(), 0);
+    assert.equal(await p.locator(".cards").count(), 0);
     assert.equal(
       await featured.locator("h2 a").getAttribute("href"),
       record.url,
@@ -191,6 +191,36 @@ try {
   await p.locator('header a[href="/research/"]').click();
   await p.waitForSelector("form");
   await audit();
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await p.setViewportSize({ width, height: 900 });
+    await fits();
+    const cards = p.locator(".cards li");
+    assert.equal(await cards.count(), catalog.experiments.length);
+    const tops = await cards.evaluateAll((items) =>
+      items.map((i) => i.offsetTop),
+    );
+    assert.equal(tops[0] === tops[1], width > 700);
+    assert.ok(tops[2] > tops[0]);
+    if (shot && (width === 390 || width === 1440)) {
+      await p.locator(".cards img").evaluateAll((images) =>
+        Promise.all(
+          images.map((img) => {
+            img.loading = "eager";
+            return img.decode();
+          }),
+        ),
+      );
+      await p.screenshot({
+        path: output + "/cards-" + width + "-full.png",
+        fullPage: true,
+      });
+    }
+  }
+  await p.fill("input", "with a witness");
+  assert.equal(
+    await p.locator(".cards li:visible h2").innerText(),
+    "Enlightenment",
+  );
   await p.fill("input", "Zoned");
   assert.equal(await p.locator("li:visible").count(), 1);
   await p.reload();
@@ -264,15 +294,15 @@ try {
   });
   await bare.goto("/");
   assert.equal(await bare.locator(".feature").count(), 1);
-  assert.equal(await bare.locator(".rows").count(), 0);
+  assert.equal(await bare.locator(".cards").count(), 0);
   assert.equal(await bare.locator("#preview .plate").count(), 1);
   await bare.click('header a[href="/research/"]');
   await bare.waitForURL("**/research/");
   assert.equal(
-    await bare.locator(".rows li:visible").count(),
+    await bare.locator(".cards li:visible").count(),
     catalog.experiments.length,
   );
-  await bare.locator(".rows a").first().click();
+  await bare.locator(".cards a").first().click();
   await bare.waitForURL("**/research/enlightenment/");
   await bare.click('a.button[href="/enlightenment/"]');
   await bare.waitForURL("**/enlightenment/");
