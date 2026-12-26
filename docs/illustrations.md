@@ -13,13 +13,14 @@ The master PNGs in assets/source/ were generated with OpenAI image generation. T
 | 07 | nixify | Exploded storage layers |
 | 08 | ollo | Autonomous computing apparatus |
 | 09 | bloodwork | Blood Pressure pilot timings (authored directly in static/illustrations/bloodwork.svg at 1.4 px/ms) |
+| 10 | rattle | One bias edit, a 17 × 17 grid of the 289 input pairs in the Ollo repair (authored directly in static/illustrations/rattle.svg) |
 
 ## Production procedure
 
 1. Produce a landscape 3:2 plate at least 1536 × 1024. Use a white field, blue copperplate contours, cross-hatching, stippled shade, visible fasteners and sparse dimension lines. Limit yellow to one active detail. Avoid generated labels. Keep masters separate from web exports.
 2. Save assets/source/SLUG.png. Run make optimize. ImageMagick fits the drawing to 1536 × 1024 and 750 × 500 and writes WebP at quality 89. CSS multiply compositing lets white paper take the page color. Inspect edges against paper at both sizes.
 3. Set figure_number, figure_title, figure_asset and figure_alt. The path is relative to static/. Optional fields include annotations, width, height, caption, credit and detail. Use SVG overlays with a matching aspect ratio. For an authored SVG plate specify its native width and height.
-4. Run make check and make screenshots. Check the record, the hover preview and keyboard focus. Unillustrated records retain the default homepage figure. The preview decodes on demand and discards stale requests.
+4. Run make check and make screenshots. Check the record, the homepage feature and keyboard focus. Each feature loads its own illustration. An unillustrated record leaves the plate empty.
 
 To embed a catalog plate in an article use these two Tera directives on separate lines with empty lines around the block.
 

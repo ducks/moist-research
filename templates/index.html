@@ -6,23 +6,27 @@
 <p>An independent research lab in<br>Portland, Oregon.</p>
 <p>Occasionally, our findings are useful.</p>
 </div>
+{% if research.pages %}
+{% set fallback = featured | default(value=false) %}
+{% if not fallback %}{% set fallback = research.pages | first %}{% endif %}
 <div id="preview">
-{% if featured and featured.extra.figure_asset %}{% set fig = featured.extra %}{% else %}{% set fig = get_page(path="research/" ~ config.extra.fallback_plate ~ "/index.md") | get(key="extra") %}{% endif %}
-{% include "components/figure.html" %}
-</div>
-</div>
-{% if featured %}
-<section class="feature">
-<div><div class="mono">EXP–{{ featured.extra.accession }} &nbsp; / &nbsp; Featured experiment</div>
-<h2><a href="{{ featured.path }}">{{ featured.title }}</a></h2>
-<p>{{ featured.extra.summary }}</p></div>
-{% if featured.extra.application_available %}
-<a class="button out" href="{{ featured.extra.application_url }}">{{ featured.extra.application_label }}</a>
-{% else %}<a class="button out" href="{{ featured.path }}">View experiment</a>{% endif %}
-</section>
+{% if fallback.extra.figure_asset %}
+<noscript>{% set fig = fallback.extra %}{% include "components/figure.html" %}</noscript>
 {% endif %}
-<section><div class="bar"><h2>Research index</h2><a class="out" href="/research/">View all</a></div>
-{% include "components/rows.html" %}</section>
+</div>
+</div>
+{% set item = fallback %}
+{% include "components/feature.html" %}
+{% for item in research.pages %}
+<template data-experiment="{{ item.slug }}">
+{% set deferred = true %}
+{% if item.extra.figure_asset %}{% set fig = item.extra %}{% include "components/figure.html" %}{% endif %}
+{% if item.slug != fallback.slug %}{% include "components/feature.html" %}{% endif %}
+</template>
+{% endfor %}
+{% else %}
+</div>
+{% endif %}
 {% if publications.pages %}<section><div class="bar"><h2>Recent publications</h2><a class="out" href="/publications/">View all</a></div>
 {% for entry in publications.pages[:3] %}{% include "components/publication.html" %}{% endfor %}</section>{% endif %}
 {% endblock main %}

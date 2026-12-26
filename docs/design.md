@@ -16,4 +16,4 @@ Run npm ci and node scripts/logo.mjs to regenerate paths from the pinned Inter B
 
 ## Verification
 
-Compare screenshots at 1440, 1280 and 375 px. Check the gap between the last letter and the drawing, the question mark, the black rule, the complete answer column and the caption baseline. At 1440 × 1080 the first three ordinary records should be visible. The mobile page keeps the question and finding on separate lines.
+Compare screenshots at 1440, 1280 and 375 px. Check the gap between the last letter and the drawing, the question mark, the black rule, the complete answer column and the caption baseline. The homepage pairs one featured experiment with its own plate. The research index keeps each question and finding on separate lines on mobile.

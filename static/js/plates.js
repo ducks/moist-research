@@ -1,50 +1,27 @@
-const preview = document.querySelector("#preview");
-const original = preview.firstElementChild;
-const index = document.querySelector(".rows");
-let hovered,
-  focused,
-  request = 0;
-const loaded = new WeakMap();
-function show(next) {
-  if (preview.firstElementChild === next) return;
-  next.classList.add("entering");
-  preview.replaceChildren(next);
-}
-async function select(row) {
-  const id = ++request;
-  const template = row?.querySelector("template");
-  if (!template) return show(original);
-  if (!loaded.has(row)) {
-    // Set final sources while the template is inert so decoding cannot race a placeholder load.
-    const figure = template.content.firstElementChild.cloneNode(true);
-    for (const img of figure.querySelectorAll("img")) {
-      if (img.dataset.sizes) img.sizes = img.dataset.sizes;
-      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
-      img.src = img.dataset.src;
-    }
-    loaded.set(row, document.importNode(figure, true));
-  }
-  const figure = loaded.get(row);
+const choices = [...document.querySelectorAll("template[data-experiment]")];
+if (choices.length) {
+  let previous;
   try {
-    await Promise.all(
-      [...figure.querySelectorAll("img")].map((image) => image.decode()),
-    );
-    if (id === request) show(figure);
+    previous = sessionStorage.getItem("lastExperiment");
   } catch {
-    if (id === request) show(original);
+    // Storage is optional.
+  }
+  const others = choices.filter((t) => t.dataset.experiment !== previous);
+  const pool = others.length ? others : choices;
+  const selected = pool[Math.floor(Math.random() * pool.length)];
+  const content = selected.content;
+  // Firefox preloads srcset candidates even inside inert templates.
+  for (const image of content.querySelectorAll("img")) {
+    if (image.dataset.sizes) image.sizes = image.dataset.sizes;
+    if (image.dataset.srcset) image.srcset = image.dataset.srcset;
+    image.src = image.dataset.src;
+  }
+  const feature = content.querySelector(".feature");
+  if (feature) document.querySelector(".feature").replaceWith(feature);
+  document.querySelector("#preview").replaceChildren(content);
+  try {
+    sessionStorage.setItem("lastExperiment", selected.dataset.experiment);
+  } catch {
+    // The next page load can still choose independently.
   }
 }
-for (const row of index.children) {
-  row.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse") select((hovered = row));
-  });
-  row.addEventListener("focusin", () => select((focused = row)));
-}
-index.addEventListener("pointerleave", () => {
-  hovered = null;
-  select(focused);
-});
-index.addEventListener("focusout", () => {
-  focused = null;
-  select(hovered);
-});

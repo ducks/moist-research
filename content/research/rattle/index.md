@@ -12,6 +12,13 @@ featured = false
 question = "How many answers can we change by editing one number?"
 finding = "In a small network, one bias edit repaired 136 answers and preserved 153."
 summary = "Rattle Labs compares software behavior with the guarantees checked by a proof assistant."
+figure_number = "10"
+figure_title = "One bias edit"
+figure_asset = "illustrations/rattle.svg"
+figure_alt = "A 17 by 17 grid of input pairs. The 136 pairs where v exceeds u were repaired. The other 153 outputs stayed unchanged."
+caption = "289 input pairs"
+width = 900
+height = 600
 repository_url = "https://github.com/ducks/rattle-lab"
 related = ["ollo", "bloodwork"]
 +++

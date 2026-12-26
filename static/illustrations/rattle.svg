@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <title>One bias edit across 289 input pairs</title>
+  <defs>
+    <pattern id="unchanged" patternUnits="userSpaceOnUse" width="26" height="26">
+      <circle cx="13" cy="13" r="8" fill="none" stroke="#1014d8" stroke-width="2"/>
+    </pattern>
+    <pattern id="repaired" patternUnits="userSpaceOnUse" width="26" height="26">
+      <circle cx="13" cy="13" r="9" fill="#1014d8"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="600" fill="white"/>
+  <g transform="translate(94 67)">
+    <path d="M0 0H429L0 429Z" fill="url(#repaired)"/>
+    <path d="M429 0H442V442H0V429Z" fill="url(#unchanged)"/>
+    <path d="M-10 0V452H442" stroke="#1014d8" stroke-width="3" fill="none"/>
+  </g>
+  <g font-family="monospace" fill="#1014d8" font-size="26">
+    <text x="41" y="89">16</text><text x="46" y="296">v</text><text x="55" y="504">0</text>
+    <text x="99" y="555">0</text><text x="305" y="555">u</text><text x="508" y="555">16</text>
+    <circle cx="604" cy="191" r="10"/><circle cx="604" cy="348" r="9" fill="none" stroke="#1014d8" stroke-width="2"/>
+    <text x="635" y="210" font-size="72" font-weight="bold">136</text><text x="637" y="252">REPAIRED</text>
+    <text x="635" y="367" font-size="72" font-weight="bold">153</text><text x="637" y="409">UNCHANGED</text>
+  </g>
+</svg>

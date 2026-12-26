@@ -228,19 +228,6 @@ a:is(:hover, :focus-visible) .out::after {
   background: var(--paper);
   align-self: center;
 }
-@media (prefers-reduced-motion: no-preference) {
-  #preview .entering {
-    animation: plate-in 160ms ease-out;
-  }
-}
-@keyframes plate-in {
-  from {
-    opacity: 0.5;
-  }
-  to {
-    opacity: 1;
-  }
-}
 figure {
   min-width: 0;
 }

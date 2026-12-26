@@ -8,7 +8,7 @@ The title and description sit above [extra]. Required extra fields are accession
 
 Optional fields include related (a list of published experiment slugs), repository_url, project_url, documentation_url, application_url, application_label, application_available, authors (a list), start_date, updated, completed, revision, source_notes and figure metadata. See docs/illustrations.md. Use complete HTTPS links or /<slug>/ for a bundled application. Verify that the public experiment works before enabling its application button. When unavailable the featured action goes to the record.
 
-Only one published record can be featured. With none selected, the strip disappears. Set extra.fallback_plate and extra.limit in config.toml to choose the default illustrated record and ordinary row count.
+Each homepage load selects one published experiment at random. The browser remembers its slug for the tab session to avoid an immediate repeat when another record is available. With storage disabled, draws are independent. Only one published record may set featured = true. This is the fallback for browsers without JavaScript. If none is marked, the first published record by weight serves as the fallback. The full list lives at /research/.
 
 ## Publications
 

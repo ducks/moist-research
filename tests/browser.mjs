@@ -50,7 +50,17 @@ try {
       p.url(),
     );
   }
-  await visit("/");
+  const catalog = JSON.parse(fs.readFileSync("public/research.json"));
+  const featured = p.locator(".feature");
+  // Pin the screenshot specimen and exercise every selection below.
+  await p.addInitScript((shots) => {
+    const sample = new URL(location.href).searchParams.get("sample");
+    if (location.pathname === "/" && (sample !== null || shots)) {
+      sessionStorage.removeItem("lastExperiment");
+      Math.random = () => Number(sample);
+    }
+  }, shot);
+  await visit("/?sample=0");
   const initial = await p.evaluate(() =>
     performance
       .getEntriesByType("resource")
@@ -133,62 +143,40 @@ try {
   await theme.click();
   await visit("/");
   assert.equal(await p.locator("html").getAttribute("data-theme"), "dark");
-  const featured = p.locator(".feature");
-  if (await featured.count()) {
+  await audit();
+  for (const [i, record] of catalog.experiments.entries()) {
+    await visit("/?sample=" + (i + 0.5) / catalog.experiments.length);
+    assert.equal(await featured.count(), 1);
+    assert.equal(await p.locator(".rows").count(), 0);
+    assert.equal(
+      await featured.locator("h2 a").getAttribute("href"),
+      record.url,
+    );
+    assert.equal(await featured.locator("h2").innerText(), record.title);
     const action = await featured.locator(".button").getAttribute("href");
     assert.ok(
       action.startsWith("https://") ||
         action === "/enlightenment/" ||
-        action === (await featured.locator("h2 a").getAttribute("href")),
+        action === record.url,
     );
+    const plate = p.locator("#preview .plate");
+    if (record.figure.figure_asset) {
+      assert.equal(
+        await plate.getAttribute("src"),
+        "/" + record.figure.figure_asset,
+      );
+      assert.equal(await plate.getAttribute("alt"), record.figure.figure_alt);
+      assert.ok(await plate.evaluate((img) => img.naturalWidth > 0));
+    } else assert.equal(await plate.count(), 0);
+    await fits();
+    if (shot && record.slug === "rattle")
+      await p.screenshot({ path: output + "/home-rattle.png", fullPage: true });
   }
-  await audit();
-  const initialPlate = await p.locator("#preview .plate").getAttribute("src");
-  const rows = p.locator(".rows li");
-  const expected = await rows.evaluateAll((items) =>
-    items.map(
-      (item) =>
-        item.querySelector("template")?.content.querySelector(".plate")?.dataset
-          .src,
-    ),
-  );
-  async function plate(src) {
-    await p.waitForFunction(
-      (path) =>
-        document
-          .querySelector("#preview figure:not([aria-hidden]) .plate")
-          ?.getAttribute("src") === path,
-      src || initialPlate,
-      { timeout: 4000 },
-    );
-    assert.equal(await p.locator("#preview figure").count(), 1);
-  }
-  if (expected.length) {
-    await rows.first().hover();
-    await plate(expected[0]);
-    assert.ok(
-      await rows.first().evaluate((row) => {
-        const box = row.getBoundingClientRect();
-        return (
-          row.querySelector(".number").getBoundingClientRect().left -
-            box.left >=
-            8 &&
-          box.right - row.querySelector(".out").getBoundingClientRect().right >=
-            8
-        );
-      }),
-      "Keep both ends of the hovered row inside its highlight",
-    );
-    await p.mouse.move(0, 0);
-    await plate(initialPlate);
-    await rows.first().locator("a").focus();
-    await plate(expected[0]);
-    for (const src of expected.slice(1)) {
-      await p.keyboard.press("Tab");
-      await plate(src);
-    }
-    await p.locator(".brand").focus();
-    await plate(initialPlate);
+  if (!shot && catalog.experiments.length > 1) {
+    await visit("/");
+    const first = await featured.locator("h2 a").getAttribute("href");
+    await p.reload();
+    assert.notEqual(await featured.locator("h2 a").getAttribute("href"), first);
   }
   await p.emulateMedia({ reducedMotion: "reduce" });
   await mark.hover();
@@ -217,7 +205,6 @@ try {
   await audit();
   await p.click("[rel=next]");
   await p.waitForURL("**/research/showrunner/");
-  const catalog = JSON.parse(fs.readFileSync("public/research.json"));
   for (const path of [
     "/research/",
     "/departments/",
@@ -276,6 +263,9 @@ try {
     viewport: { width: 390, height: 844 },
   });
   await bare.goto("/");
+  assert.equal(await bare.locator(".feature").count(), 1);
+  assert.equal(await bare.locator(".rows").count(), 0);
+  assert.equal(await bare.locator("#preview .plate").count(), 1);
   await bare.click('header a[href="/research/"]');
   await bare.waitForURL("**/research/");
   assert.equal(
@@ -289,7 +279,7 @@ try {
   assert.ok(await bare.locator("noscript").count());
   await p.setViewportSize({ width: 1280, height: 820 });
   await p.clock.install();
-  await visit("/");
+  await visit("/?sample=0");
   await p.click('.feature a[href="/enlightenment/"]');
   await p.waitForURL("**/enlightenment/");
   await p.evaluate(() => document.fonts.ready);

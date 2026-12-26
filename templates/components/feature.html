@@ -1,0 +1,8 @@
+<section class="feature">
+<div><div class="mono">EXP–{{ item.extra.accession }} &nbsp; / &nbsp; Featured experiment</div>
+<h2><a href="{{ item.path }}">{{ item.title }}</a></h2>
+<p>{{ item.extra.summary }}</p></div>
+{% if item.extra.application_available %}
+<a class="button out" href="{{ item.extra.application_url }}">{{ item.extra.application_label }}</a>
+{% else %}<a class="button out" href="{{ item.path }}">View experiment</a>{% endif %}
+</section>
