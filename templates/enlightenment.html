@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="/enlightenment.css">
+<script defer src="/js/enlightenment.js"></script>
+{% endblock head %}
+{% block main %}
+<article id="lab">
+  <div class="mono register"><a href="/research/enlightenment/">EXP–001 / Applied Illumination</a><span>Browser simulation</span></div>
+  {% include "components/lamp.html" %}
+  <div class="desk">
+    <h1>Enlightenment</h1>
+    <div id="brief">
+      <p>A light existential crisis.</p>
+      <p>{{ page.description }}</p>
+      <button id="begin" hidden>Begin experiment →</button>
+      <noscript>Enable JavaScript to participate or read the <a href="/research/enlightenment/">research record</a>.</noscript>
+    </div>
+    <div id="trial" hidden>
+      <div class="controls"><span id="clock" role="timer"></span><button id="pause">Pause</button><button id="end">End trial</button></div>
+      <div id="log" role="log" aria-label="Transcript" tabindex="0"></div>
+      <form id="ask" autocomplete="off">
+        <input id="question" aria-label="Message to subject" placeholder="Ask the subject…" maxlength="500" required>
+        <button>Send</button>
+      </form>
+      <div id="result" hidden>
+        <h2 tabindex="-1"></h2>
+        <button id="again">New experiment</button>
+      </div>
+    </div>
+  </div>
+  <div class="mono register"><span>LMP–001 / Rule-based dialogue</span><a href="/research/enlightenment/#run-the-full-application-locally">Full application ↗</a></div>
+</article>
+{% endblock main %}

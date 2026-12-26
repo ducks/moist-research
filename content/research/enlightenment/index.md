@@ -20,8 +20,8 @@ annotations = "illustrations/dimensions.svg"
 related = ["ollo"]
 repository_url = "https://github.com/ducks/enlightenment"
 documentation_url = "https://github.com/ducks/enlightenment/blob/main/docs/embodiment.md"
-application_url = "https://research.getmoist.dev/enlightenment/"
-application_available = false
+application_url = "/enlightenment/"
+application_available = true
 application_label = "Begin experiment"
 +++
 
@@ -43,7 +43,11 @@ The participant reported that the desk was brighter. The subject subsequently id
 
 The [comparative study](https://github.com/ducks/enlightenment/blob/main/docs/research-protocols.md) also covers a browser simulation and a native virtual Lamp. Trials with a physical lamp are pending.
 
-## Run locally
+## Browser edition
+
+[Begin the experiment](/enlightenment/) with a simulated lamp and rule-based dialogue. The transcript stays in this tab.
+
+## Run the full application locally
 
 [Download the source](https://github.com/ducks/enlightenment) and open a terminal in the project directory. With Nix flakes enabled, run the following commands.
 

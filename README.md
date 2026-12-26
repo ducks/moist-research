@@ -69,6 +69,11 @@ There is no tracking by default. To opt in to a self-hosted GoatCounter instance
 
 Production address https://research.getmoist.dev. See docs/deployment.md for local Docker, Caddy and NixOS examples. CI builds and checks the site. Publishing remains manual.
 
+The bundled browser edition of Enlightenment runs at /enlightenment/
+with a ten-minute timer, synthetic observations and rule-based dialogue.
+Use make serve to try it locally. See docs/deployment.md for the optional
+Rust service.
+
 ## Rights
 
 The MIT license in LICENSE covers software. Text, institutional marks, illustrations and creative assets are reserved separately. Inter and IBM Plex Mono retain their SIL OFL 1.1 licenses in static/fonts/.
