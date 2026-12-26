@@ -4,3 +4,8 @@
 enabled = true
 source = "https://ducks.github.io/bloodwork/"
 sha256 = "24e34c0353d3f5b96d7e01c4aa8dbdc26af2b94bd862e9471ccf9a7a11c99809"
+
+[rattle]
+enabled = true
+source = "https://ducks.github.io/rattle-lab/"
+sha256 = "ee94bc4acf977e98d1e83aa7b39bbfab8e6f339c1a623181986622836ada9703"
