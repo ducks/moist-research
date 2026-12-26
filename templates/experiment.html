@@ -16,7 +16,10 @@
 {% for key in ["authors","start_date","updated","completed","revision","source_notes"] %}{% if x[key] %}<dt>{{ key | replace(from="_",to=" ") }}</dt><dd>{% if key == "authors" %}{{ x[key] | join(sep=", ") }}{% else %}{{ x[key] }}{% endif %}</dd>{% endif %}{% endfor %}
 </dl>
 {% if x.application_available %}<a class="button out" href="{{ x.application_url }}">{{ x.application_label }}</a>{% endif %}
-{% if x.project_url %}<a class="button out" href="{{ x.project_url }}">Project website</a>{% endif %}
+{% set projects = load_data(path="data/projects.toml") %}
+{% if page.slug in projects and projects[page.slug].enabled %}
+<a class="button out" href="/{{ page.slug }}/">Project website</a>
+{% elif x.project_url %}<a class="button out" href="{{ x.project_url }}">Project website</a>{% endif %}
 {% if x.repository_url %}<a class="button out" href="{{ x.repository_url }}">Source code</a>{% endif %}
 {% if x.documentation_url %}<a class="button out" href="{{ x.documentation_url }}">Documentation</a>{% endif %}
 </div>

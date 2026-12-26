@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <title>Blood 0.0.23 · Median check time in milliseconds</title>
+  <rect width="900" height="600" fill="#fff"/>
+  <g fill="#1014d8" font-family="monospace" font-size="28">
+    <text x="70" y="72" font-weight="bold">BLOOD 0.0.23 / CHECK TIME (ms)</text>
+    <path stroke="#1014d8" stroke-opacity=".24" fill="none" d="M70 110V510M210 110V510M350 110V510M490 110V510M630 110V510M770 110V510"/>
+    <path stroke="#1014d8" stroke-width="2" d="M70 510H770"/>
+    <g text-anchor="middle">
+      <text x="70" y="552">0</text><text x="210" y="552">100</text>
+      <text x="350" y="552">200</text><text x="490" y="552">300</text>
+      <text x="630" y="552">400</text><text x="770" y="552">500</text>
+    </g>
+    <text x="82" y="147">Unchanged</text>
+    <rect x="70" y="166" width="9.268" height="36"/><text x="98" y="194">6.62</text>
+    <text x="82" y="277">Ordinary comment</text>
+    <rect x="70" y="296" width="19.712" height="36"/><text x="108" y="324">14.08</text>
+    <text x="82" y="407">Triple-slash comment</text>
+    <rect x="70" y="426" width="600.264" height="36"/><text x="689" y="454">428.76</text>
+  </g>
+</svg>

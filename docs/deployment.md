@@ -92,3 +92,7 @@ python3 -m http.server 1111 --bind 127.0.0.1 --directory "$preview/site"
 
 Open http://127.0.0.1:1111/bloodwork/. To exercise all enabled HTTPS
 imports use the same staging command without the --local arguments.
+
+An enabled mount automatically supplies the Project website link on the
+research record with the matching slug. A disabled mount leaves the
+record accessible and uses its explicit project_url if present.

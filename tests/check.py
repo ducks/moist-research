@@ -6,7 +6,11 @@ from urllib.parse import urljoin, urlsplit, unquote
 import xml.etree.ElementTree as ET
 
 from catalog import catalog, config, records
+from projects import registry
 
+# Enabled project indexes are checksum-verified during Pages assembly after Zola.
+mounts = {f"/{slug}/" for slug, spec in registry(Path("data/projects.toml")).items()
+          if spec["enabled"]}
 public = Path("public")
 base = config["base_url"]
 data, papers = catalog()
@@ -63,6 +67,8 @@ for p in pages.values():
         if ref.netloc != urlsplit(base).netloc:
             continue
         path = unquote(ref.path)
+        if path in mounts and p.path == "/research" + path and link == path:
+            continue
         assert path in pages or (public / path.lstrip("/")).is_file(), (p.path, link)
         if ref.fragment and path in pages:
             assert unquote(ref.fragment) in pages[path].ids, (p.path, link)
@@ -70,6 +76,8 @@ for section in ("research", "publications"):
     for slug, record in records(section).items():
         path = f"/{section}/{slug}/"
         assert (path in pages) == (not record.get("draft")), path
+        if section == "research" and path in pages and f"/{slug}/" in mounts:
+            assert f"/{slug}/" in pages[path].links, path
         if record.get("draft"):
             assert path not in (public / "sitemap.xml").read_text()
         elif record["extra"].get("featured"):
