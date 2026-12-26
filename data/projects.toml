@@ -8,4 +8,4 @@ sha256 = "da98b07ba2a0d6d88e3479c41381246c4650534cc6546ecbc47449d01811c6fe"
 [rattle]
 enabled = true
 source = "https://ducks.github.io/rattle-lab/"
-sha256 = "ee94bc4acf977e98d1e83aa7b39bbfab8e6f339c1a623181986622836ada9703"
+sha256 = "b17951da29c780e3378481a7e0e821e3de524b09f0aedf139eb94a1289ae212a"
