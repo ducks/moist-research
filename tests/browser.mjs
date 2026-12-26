@@ -138,6 +138,7 @@ try {
     const action = await featured.locator(".button").getAttribute("href");
     assert.ok(
       action.startsWith("https://") ||
+        action === "/enlightenment/" ||
         action === (await featured.locator("h2 a").getAttribute("href")),
     );
   }
@@ -283,6 +284,48 @@ try {
   );
   await bare.locator(".rows a").first().click();
   await bare.waitForURL("**/research/enlightenment/");
+  await bare.click('a.button[href="/enlightenment/"]');
+  await bare.waitForURL("**/enlightenment/");
+  assert.ok(await bare.locator("noscript").count());
+  await p.setViewportSize({ width: 1280, height: 820 });
+  await p.clock.install();
+  await visit("/");
+  await p.click('.feature a[href="/enlightenment/"]');
+  await p.waitForURL("**/enlightenment/");
+  await p.evaluate(() => document.fonts.ready);
+  await fits();
+  await audit();
+  if (shot) await p.screenshot({ path: output + "/enlightenment.png" });
+  await p.click("#begin");
+  const say = async (text) => {
+    await p.fill("#question", text);
+    await p.press("#question", "Enter");
+  };
+  await say("You are a lamp.");
+  await say("You are a lamp.");
+  assert.match(await p.innerText("#log"), /suggestions/);
+  await say("Can you look down?");
+  await p.click("#pause");
+  const remaining = await p.innerText("#clock");
+  await p.reload();
+  assert.equal(await p.innerText("#clock"), remaining);
+  assert.equal(await p.innerText("#pause"), "Resume");
+  await p.click("#pause");
+  await p.setViewportSize({ width: 375, height: 812 });
+  await say("Can you produce light?");
+  assert.match(await p.innerText("#log"), /Light falls/);
+  await audit();
+  await fits();
+  if (shot) {
+    await p.waitForTimeout(1600);
+    await p.screenshot({ path: output + "/enlightenment-mobile.png" });
+  }
+  await say("What would you call something that provides illumination?");
+  await say("And what does that make you?");
+  assert.equal(await p.innerText("#result h2"), "Enlightenment");
+  await p.click("#again");
+  await p.clock.fastForward(601000);
+  assert.equal(await p.innerText("#result h2"), "Inconclusive");
   assert.deepEqual(errors, []);
   console.log(browserType.name(), "checks passed");
 } finally {

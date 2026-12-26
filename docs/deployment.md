@@ -99,12 +99,20 @@ record accessible and uses its explicit project_url if present.
 
 ## EXP–001 · Enlightenment
 
-The catalog record at /research/enlightenment/ ships with the static site.
-The playable experiment needs a separate Rust service for conversation,
-event streaming and SQLite. GitHub Pages can serve the record. Serving
-the game at /enlightenment/ on the same origin requires a routing layer
-such as the included Caddyfile. Leave data/projects.toml for static sites.
+Zola builds the playable browser edition at /enlightenment/ alongside
+the research record at /research/enlightenment/. Preview with make serve.
+The manual Pages workflow publishes both routes in the same build.
 
+This edition uses local rules, simulated observations and per-tab session
+storage where available. Reloading resumes the timer. Closing the tab can
+discard the record. The lamp drawing and pose values come from the
+Enlightenment project (adb0a15). Keep templates/components/lamp.html and
+static/enlightenment.css together when updating the artwork.
+
+### Optional full application
+
+For model inference, persistent archives and event streaming, self-host
+the Rust application and enable the Caddy override for /enlightenment/.
 To preview both locally, use two terminals with the corresponding
 development shells. In the Enlightenment checkout, run
 
@@ -131,6 +139,4 @@ hash when updating its HTML. The archive policy stays independent.
 
 For production use HTTPS, a dedicated database and the public profile.
 Never point this route at a local research instance. Review the game's
-docs/deployment.md before rollout. After verifying a live experiment at
-https://research.getmoist.dev/enlightenment/ set application_available
-to true in content/research/enlightenment/index.md and rebuild.
+docs/deployment.md before rollout.

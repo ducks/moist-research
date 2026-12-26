@@ -4,7 +4,7 @@ export NAME
 export PYTHONPATH := scripts
 export PYTHONDONTWRITEBYTECODE := 1
 PORT ?= 1111
-FILES = static/main.css static/js/*.js scripts/*.mjs tests/*.mjs package.json .github/workflows/*.yml
+FILES = static/*.css static/js/*.js scripts/*.mjs tests/*.mjs package.json .github/workflows/*.yml
 .PHONY: help setup doctor dev serve build check test test-content test-links test-browser screenshots optimize format lint clean release experiment publication indexes
 
 help: ## Show available targets

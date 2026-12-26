@@ -45,6 +45,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Moist Research","url":{{ config.base_url | json_encode | safe }}}</script>
 {% if home %}<script defer src="/js/plates.js"></script>{% elif current_path is defined and current_path == "/research/" %}<script defer src="/js/filters.js"></script>{% endif %}
 {% if config.extra.goatcounter %}<script async data-goatcounter="{{ config.extra.goatcounter }}/count" src="{{ config.extra.goatcounter }}/count.js"></script>{% endif %}
+{% block head %}{% endblock head %}
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" class="ink-filter">

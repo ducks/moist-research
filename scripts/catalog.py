@@ -41,7 +41,7 @@ def catalog():
         assert all(x[k].strip() for k in ("summary", "question", "finding")), slug
         assert type(x["featured"]) is bool, slug
         if x.get("application_available"):
-            assert x["application_url"].startswith("https://") and x["application_label"], slug
+            assert (x["application_url"].startswith("https://") or x["application_url"] == f"/{slug}/") and x["application_label"], slug
         if x.get("figure_asset"):
             assert x["figure_number"] and x["figure_title"] and x["figure_alt"], slug
             figures.append(x["figure_number"])

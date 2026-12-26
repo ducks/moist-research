@@ -6,7 +6,7 @@ Run make experiment NAME="Example Research". Edit content/research/example-resea
 
 The title and description sit above [extra]. Required extra fields are accession as a quoted number, department, status, featured as a boolean, question, finding and summary. Select a key from data/departments.toml and a status from data/statuses.toml. For new departments add a table with name and description. The directory and filter use it automatically. Keep a draft until the text has been reviewed.
 
-Optional fields include related (a list of published experiment slugs), repository_url, project_url, documentation_url, application_url, application_label, application_available, authors (a list), start_date, updated, completed, revision, source_notes and figure metadata. See docs/illustrations.md. Use complete HTTPS links. Verify that the public experiment works before enabling its application button. When unavailable the featured action goes to the record.
+Optional fields include related (a list of published experiment slugs), repository_url, project_url, documentation_url, application_url, application_label, application_available, authors (a list), start_date, updated, completed, revision, source_notes and figure metadata. See docs/illustrations.md. Use complete HTTPS links or /<slug>/ for a bundled application. Verify that the public experiment works before enabling its application button. When unavailable the featured action goes to the record.
 
 Only one published record can be featured. With none selected, the strip disappears. Set extra.fallback_plate and extra.limit in config.toml to choose the default illustrated record and ordinary row count.
 
