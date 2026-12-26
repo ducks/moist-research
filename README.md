@@ -72,3 +72,7 @@ Production address https://research.getmoist.dev. See docs/deployment.md for loc
 ## Rights
 
 The MIT license in LICENSE covers software. Text, institutional marks, illustrations and creative assets are reserved separately. Inter and IBM Plex Mono retain their SIL OFL 1.1 licenses in static/fonts/.
+
+The manual Pages build can mount independently built static projects
+under subdirectories. See data/projects.toml and docs/deployment.md for
+the manifest contract, trust requirements and offline preview.

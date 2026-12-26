@@ -50,3 +50,45 @@ in {
 ```
 
 Review the generated configuration and stage it locally. Before a separately authorized release, confirm the host already receives traffic for the domain and that the existing TLS and firewall policies apply. Verify /, /research/, /research.json, /atom.xml, a plate and a nonexistent URL. Retain the previous immutable output or NixOS generation for rollback.
+
+## Standalone project sites
+
+data/projects.toml maps top-level paths to independently published static
+sites. For example, the bloodwork table reserves /bloodwork/ when enabled.
+The manual Pages job imports these sites after the offline Nix build. The
+root site, CNAME, archive records and DNS stay under Moist Research control.
+Ordinary checks use fixtures and never contact project origins.
+
+Only include projects trusted to serve HTML and scripts on this origin.
+Use a public HTTPS directory URL ending in / with no redirects. Each site
+must use relative asset links and serve project.json containing version 1
+and a files object. Keys are relative paths including index.html. Values
+are lowercase SHA-256 hex digests of the files. The manifest excludes
+itself. The importer accepts up to 1000 files and 64 MiB per site.
+
+1. Build and review the project independently. Record the SHA-256 of its
+   project.json directly from the reviewed build.
+2. Publish the project at its own URL. Check the hosted manifest matches.
+   For Bloodwork the expected source is https://ducks.github.io/bloodwork/.
+3. In data/projects.toml set the project source, sha256 and enabled = true.
+   Update the digest whenever the project changes. If an enabled source
+   disappears, changes unexpectedly or collides with a root directory,
+   assembly fails before upload. The previous live deployment stays intact.
+4. Review the configuration change on main and manually run Publish GitHub
+   Pages. A project push alone never changes the research site.
+
+For an offline combined preview, build Bloodwork with make pages, then
+run the following in the archive checkout. The local option is explicit,
+bypasses the enable flag for that project and still checks the pin. Use a
+fresh output directory each time. Other imports stay offline.
+
+```sh
+make check
+preview=$(mktemp -d)
+cp -R public "$preview/site"
+python3 scripts/projects.py "$preview/site" --local bloodwork ../bloodwork/dist/pages/bloodwork
+python3 -m http.server 1111 --bind 127.0.0.1 --directory "$preview/site"
+```
+
+Open http://127.0.0.1:1111/bloodwork/. To exercise all enabled HTTPS
+imports use the same staging command without the --local arguments.

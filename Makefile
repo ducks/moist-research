@@ -37,6 +37,7 @@ test-links: build ## Audit rendered HTML, internal links and feeds
 	python3 tests/check.py
 
 test: test-links ## Test production output and isolated publishing fixtures
+	python3 tests/projects_test.py
 	python3 tests/fixtures.py
 
 check: test ## Run the dependency-light verification suite
