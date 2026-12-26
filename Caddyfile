@@ -10,11 +10,23 @@
 		Referrer-Policy strict-origin-when-cross-origin
 		X-Frame-Options DENY
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
-		Content-Security-Policy "default-src 'self'; script-src 'self' {$ANALYTICS_ORIGIN:}; connect-src 'self' {$ANALYTICS_ORIGIN:}; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
 	}
 	@assets path /fonts/* /illustrations/* /icons/* /js/* /main.css /social.png
 	header @assets Cache-Control "public, max-age=86400"
-	file_server
+	@enlightenment {
+		path /enlightenment /enlightenment/*
+		expression `"{$ENLIGHTENMENT_PORT:0}" != "0"`
+	}
+	handle @enlightenment {
+		header Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-wFXhrcSCYbNHtx0RDXcXbqbmC63BI/KAEXjLRUPh9XY='; style-src-attr 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+		reverse_proxy 127.0.0.1:{$ENLIGHTENMENT_PORT:0} {
+			flush_interval -1
+		}
+	}
+	handle {
+		header Content-Security-Policy "default-src 'self'; script-src 'self' {$ANALYTICS_ORIGIN:}; connect-src 'self' {$ANALYTICS_ORIGIN:}; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+		file_server
+	}
 	handle_errors 404 {
 		rewrite * /404.html
 		file_server

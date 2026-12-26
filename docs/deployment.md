@@ -96,3 +96,41 @@ imports use the same staging command without the --local arguments.
 An enabled mount automatically supplies the Project website link on the
 research record with the matching slug. A disabled mount leaves the
 record accessible and uses its explicit project_url if present.
+
+## EXP–001 · Enlightenment
+
+The catalog record at /research/enlightenment/ ships with the static site.
+The playable experiment needs a separate Rust service for conversation,
+event streaming and SQLite. GitHub Pages can serve the record. Serving
+the game at /enlightenment/ on the same origin requires a routing layer
+such as the included Caddyfile. Leave data/projects.toml for static sites.
+
+To preview both locally, use two terminals with the corresponding
+development shells. In the Enlightenment checkout, run
+
+```sh
+make build
+PROFILE_MODE=public BASE_PATH=/enlightenment EMBODIMENT=browser \
+  MIRROR=no PRESENTATION_MIRROR=none MIND_URL= DATABASE=:memory: \
+  BIND=127.0.0.1:3211 target/debug/enlightenment
+```
+
+In the Moist Research checkout, run
+
+```sh
+make build
+SITE_ROOT="$PWD/public" SITE_ADDRESS=http://127.0.0.1:8080 \
+  ENLIGHTENMENT_PORT=3211 caddy run --config Caddyfile
+```
+
+Open http://127.0.0.1:8080/enlightenment/ directly. The port setting
+enables the proxy only for the game prefix and preserves that prefix
+upstream. Leaving it unset keeps the static-only behavior. The game has a
+separate content security policy. Check the pinned theme bootstrap script
+hash when updating its HTML. The archive policy stays independent.
+
+For production use HTTPS, a dedicated database and the public profile.
+Never point this route at a local research instance. Review the game's
+docs/deployment.md before rollout. After verifying a live experiment at
+https://research.getmoist.dev/enlightenment/ set application_available
+to true in content/research/enlightenment/index.md and rebuild.
