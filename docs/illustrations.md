@@ -14,6 +14,7 @@ The master PNGs in assets/source/ were generated with OpenAI image generation. T
 | 08 | ollo | Autonomous computing apparatus |
 | 09 | bloodwork | Blood Pressure pilot timings (authored directly in static/illustrations/bloodwork.svg at 1.4 px/ms) |
 | 10 | rattle | One bias edit, a 17 × 17 grid of the 289 input pairs in the Ollo repair (authored directly in static/illustrations/rattle.svg) |
+| 11 | anyware | Two routes for the same release, local HTTP and simulated USB (authored directly in static/illustrations/anyware.svg) |
 
 ## Production procedure
 

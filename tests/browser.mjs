@@ -271,13 +271,70 @@ try {
         });
     }
   }
+  await visit("/anyware/");
+  await p.reload();
+  assert.equal(await p.textContent("h1"), "Anyware");
+  for (const mode of ["dark", "light"]) {
+    if (mode === "light") await theme.click();
+    await p.reload();
+    assert.equal(await p.locator("html").getAttribute("data-theme"), mode);
+    await audit();
+    for (const width of [1440, 375, 320]) {
+      await p.setViewportSize({ width, height: 900 });
+      await p.evaluate(() => document.fonts.ready);
+      await fits();
+      assert.ok(
+        await p
+          .locator("table, pre")
+          .evaluateAll((items) =>
+            items.every((item) => item.scrollWidth <= item.clientWidth + 1),
+          ),
+      );
+      if (shot && width !== 320) {
+        await p.screenshot({
+          path: output + "/anyware-" + mode + "-" + width + ".png",
+          fullPage: true,
+        });
+      }
+    }
+  }
+  await theme.click();
+  await p.locator('a[href="#experiments"]').focus();
+  await p.keyboard.press("Tab");
+  const recipe = p.locator('a[href="#delivery-recipe"]');
+  assert.ok(
+    await recipe.evaluate(
+      (el) =>
+        el.matches(":focus-visible") &&
+        getComputedStyle(el).outlineStyle !== "none",
+    ),
+  );
+  await p.keyboard.press("Enter");
+  await p.waitForURL("**/anyware/#delivery-recipe");
+  for (const name of [
+    "run.py",
+    "zero.sh",
+    "comparison.csv",
+    "sources.csv",
+    "trials.csv",
+  ]) {
+    const path = "/downloads/anyware/" + name;
+    const response = await context.request.get(path);
+    assert.equal(response.status(), 200);
+    assert.ok((await response.body()).equals(fs.readFileSync("static" + path)));
+  }
   // A 1440 × 900 display at 200% zoom has a 720 × 450 CSS viewport.
   const zoomed = await browser.newPage({
     baseURL,
     viewport: { width: 720, height: 450 },
     deviceScaleFactor: 2,
   });
-  for (const route of ["/", "/research/", "/research/enlightenment/"]) {
+  for (const route of [
+    "/",
+    "/research/",
+    "/research/enlightenment/",
+    "/anyware/",
+  ]) {
     await zoomed.goto(route);
     await zoomed.evaluate(() => document.fonts.ready);
     assert.ok(
@@ -302,6 +359,11 @@ try {
     await bare.locator(".cards li:visible").count(),
     catalog.experiments.length,
   );
+  await bare.click('.cards a[href="/anyware/"]');
+  await bare.waitForURL("**/anyware/");
+  await bare.click('a[href="#delivery-recipe"]');
+  await bare.waitForURL("**/anyware/#delivery-recipe");
+  await bare.goto("/research/");
   await bare.locator(".cards a").first().click();
   await bare.waitForURL("**/research/enlightenment/");
   await bare.click('a.button[href="/enlightenment/"]');

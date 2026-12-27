@@ -2,7 +2,7 @@
 {% block main %}
 {% set x = page.extra %}
 <a class="back" href="/research/">← Research index</a>
-<article>
+<article{% if x.guide_links %} class="field-guide"{% endif %}>
 <div class="record">
 <div>
 <p class="mono">EXP–{{ x.accession }} &nbsp; / &nbsp; {{ statuses[x.status] }}</p>
@@ -15,6 +15,7 @@
 <dt>Finding</dt><dd>{{ x.finding }}</dd>
 {% for key in ["authors","start_date","updated","completed","revision","source_notes"] %}{% if x[key] %}<dt>{{ key | replace(from="_",to=" ") }}</dt><dd>{% if key == "authors" %}{{ x[key] | join(sep=", ") }}{% else %}{{ x[key] }}{% endif %}</dd>{% endif %}{% endfor %}
 </dl>
+{% if x.guide_links %}{% for link in x.guide_links %}<a class="button" href="#{{ link.target }}">{{ link.label }} ↓</a> {% endfor %}{% endif %}
 {% if x.application_available %}<a class="button out" href="{{ x.application_url }}">{{ x.application_label }}</a>{% endif %}
 {% set projects = load_data(path="data/projects.toml") %}
 {% if page.slug in projects and projects[page.slug].enabled %}

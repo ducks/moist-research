@@ -27,6 +27,11 @@ def unique(values):
     assert len(values) == len(set(values)), f"Duplicate identifiers in {values}"
 
 
+def record_path(section, slug, record):
+    path = record.get("path", f"{section}/{slug}")
+    return f"/{path.strip('/')}/"
+
+
 def catalog():
     studies = records("research")
     papers = records("publications")
@@ -62,7 +67,7 @@ def catalog():
         items.append(dict(slug=slug, figure=figure, id="EXP-" + number, title=record["title"],
                           department=departments[x["department"]]["name"],
                           question=x["question"], finding=x["finding"],
-                          status=x["status"], url=f"/research/{slug}/"))
+                          status=x["status"], url=record_path("research", slug, record)))
     unique(ids)
     unique(figures)
     assert featured <= 1, "Multiple featured experiments"

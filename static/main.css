@@ -802,6 +802,20 @@ ol li::marker {
 .prose table {
   max-width: min(100%, 55em);
 }
+.field-guide .prose h3 {
+  margin-top: 1.8em;
+  line-height: 1.15;
+}
+.field-guide .prose pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.field-guide .prose table {
+  max-width: min(100%, 68ch);
+}
+.field-guide .prose th:first-child {
+  min-width: 9ch;
+}
 .prose blockquote {
   border-left: 3px solid var(--blue);
   margin-left: 0;
