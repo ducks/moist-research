@@ -175,3 +175,55 @@ for first, second, clock, count in [(3, 1, "ttn", 30), (3, 2, "ttn", 30), (6, 5,
     diff = [measured[first, b][clock] - measured[second, b][clock] for b in range(1, count + 1)]
     assert f"{median(diff)/1e6:.2f} ms" in article
 print("Noware downloads, source hashes, lane medians and paired comparisons checked")
+
+# The compression follow-up uses two clocks on the same paired transfers.
+paced = folder / "link"
+assert "compression" in pages[route].ids
+names = (names - {"noware.tar.gz"}) | {"noware-link.tar.gz"}
+checksums = {name: digest for digest, name in
+             (line.split() for line in (paced / "SHA256SUMS").read_text().splitlines())}
+assert set(checksums) == names
+for name in names | {"SHA256SUMS"}:
+    assert "/downloads/noware/link/" + name in pages[route].links
+    if name in checksums:
+        assert hashlib.sha256((paced / name).read_bytes()).hexdigest() == checksums[name]
+study = json.loads((paced / "manifest.json").read_bytes())
+assert study["complete"] and study["raw_sha256"] == checksums["trials.jsonl"]
+assert study["payload"]["sha256"] == manifest["payload"]["sha256"]
+with tarfile.open(paced / "noware-link.tar.gz") as package:
+    for member in package:
+        assert member.isfile() and member.name.startswith("noware-link/") and ".." not in Path(member.name).parts
+    for name, digest in study["sources"].items():
+        assert hashlib.sha256(package.extractfile("noware-link/" + name).read()).hexdigest() == digest
+    for name in names - {"noware-link.tar.gz"}:
+        prefix = "link/" if name == "protocol.md" else "link/results/"
+        assert package.extractfile("noware-link/" + prefix + name).read() == (paced / name).read_bytes()
+trials = [json.loads(line) for line in (paced / "trials.jsonl").read_text().splitlines()]
+assert len(trials) == len({r["id"] for r in trials}) == 884
+assert all(r["run"] == study["run"] and r["status"] == "passed" and r["cleanup"] and
+           r["exit"] == r["stdout_B"] == r["stderr_B"] == 0 and
+           r["installed"] == study["payload"]["sha256"] for r in trials)
+times = {(r["rate"], r["block"], r["method"]): r["ns"] for r in trials}
+with (paced / "summary.csv").open(newline="") as stream:
+    rows = list(csv.DictReader(stream))
+assert len(rows) == 26
+by_rate = {}
+for row in rows:
+    cap, clock = int(row["cap_Mbps"]), row["clock"]
+    assert cap in study["rates"] and clock in ("ttn", "once") and int(row["pairs"]) == 30
+    for key, value in row.items():
+        if key != "clock":
+            float(value)
+    delta = [times[cap, b, "gzip"][clock] - times[cap, b, "raw"][clock] for b in range(1, 31)]
+    assert sum(d < 0 for d in delta) == int(row["gzip_wins"])
+    ms = median(delta) / 1e6
+    assert abs(ms - float(row["paired_median_ms"])) < 0.000001
+    by_rate[cap, clock] = ms
+for clock, bracket in [("once", "80 and 90"), ("ttn", "550 and 575")]:
+    rates = study["rates"]
+    assert [f"{a} and {b}" for a,b in zip(rates, rates[1:])
+            if by_rate[a,clock] < 0 < by_rate[b,clock]] == [bracket]
+    assert bracket + " Mbit/s" in article
+    for cap in (60, 80, 90, 100, 500, 550, 575, 1000):
+        assert f"{by_rate[cap,clock]:+.2f} ms".replace("-", "−") in article
+print("Noware compression downloads and both clocks checked against 390 pairs")

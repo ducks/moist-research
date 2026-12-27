@@ -14,6 +14,7 @@ question = "What does it cost to deliver a program that does nothing?"
 finding = "On one Linux machine, a signed archive moved 58% fewer bytes than a file copy and took 17.2 milliseconds longer to deliver."
 summary = "We wrote 13 bytes of Rust, built the program once and timed seven ways to get it to quit."
 start_date = "2026-12-27"
+updated = "2026-12-27"
 figure_number = "12"
 figure_title = "Time to Nothing"
 figure_asset = "illustrations/noware.svg"
@@ -32,6 +33,8 @@ fn main() {}
 ```
 
 With the final newline, the source occupied 13 bytes. The Rust compiler returned a 1,433,176-byte executable. It included the runtime, kept its symbols and needed no shared libraries. We used the same executable throughout.
+
+[Follow-up · When does compression pay?](#compression)
 
 ## Delivery
 
@@ -74,15 +77,56 @@ A broken launcher can also produce no output. We substituted a program that prin
 
 All 150 measured trials returned zero with empty output streams. We checked the installed executable against its SHA-256 digest after execution, including a copy retrieved from each stopped container. The data also retain one smoke trial and three warm-ups per method.
 
-## Limits
+## Limits of the first study
 
 We ran on a single Intel Core i7-7700K under Manjaro Linux. Fresh directories shared a memory-backed filesystem and warm machine caches. These are local wall times. We measured neither network traffic nor the cost of acquiring a runtime. Two earlier attempts could not confirm Docker readiness. Their results remain separate from this complete run.
 
-The next question is how slow a connection has to be before the smaller archive arrives far enough ahead to pay for unpacking.
+## Compression
+
+How slow must a connection be before the smaller archive arrives far enough ahead to pay for unpacking?
+
+At **100 Mbit/s**, we got two answers. Sending an already prepared gzip archive saved **53.58 ms**. Starting the clock before we made the archive cost us **12.58 ms** more than sending the executable. In all 30 pairs at that speed, gzip won on the first clock and lost on the second.
+
+We put the same executable and its unsigned archive through a local TCP connection. The sender paced 16 KiB chunks at 13 different rates. We shuffled the rates and the order of the two methods, then measured the time through the program’s exit. Each pair gave us two readings from the same deliveries.
+
+| Cap (Mbit/s) | Prepared gzip | Including preparation |
+| ---: | ---: | ---: |
+| 60 | −89.97 ms | −22.60 ms |
+| 80 | −67.75 ms | −4.37 ms |
+| 90 | −59.89 ms | +6.76 ms |
+| 100 | −53.58 ms | +12.58 ms |
+| 500 | −1.11 ms | +59.59 ms |
+| 550 | −0.02 ms | +61.23 ms |
+| 575 | +0.87 ms | +63.02 ms |
+| 1,000 | +5.25 ms | +65.93 ms |
+
+Selected rates, 30 pairs each. Each cell is the median of gzip time minus raw file time. Negative values mean gzip arrived, unpacked and finished sooner.
+
+**With preparation included**, the median changed sides between 80 and 90 Mbit/s. Gzip won 22 pairs at 80 and five at 90.
+
+**With the archive ready**, the change came between 550 and 575 Mbit/s. At 550 the two methods were effectively tied. Gzip won 16 pairs, and the middle half of the differences ranged from 0.38 ms faster to 2.15 ms slower.
+
+All 780 measured launches passed. We checked each installed file against the original executable. The rates are caps on application bytes over loopback. The connection was open before timing began. We added no network delay or packet loss, and unpacking waited for the entire file. The ranges apply to this machine and these bytes.
+
+### Repeat the compression study
+
+Download the [compression study](/downloads/noware/link/noware-link.tar.gz) and its [checksums](/downloads/noware/link/SHA256SUMS) into a separate directory. Python 3.10 or later can check and reproduce the saved results.
+
+```sh
+grep '  noware-link.tar.gz$' SHA256SUMS | sha256sum -c -
+tar -xzf noware-link.tar.gz
+cd noware-link
+python3 link/test_link.py
+python3 link/report.py link/results
+```
+
+For fresh measurements, see `link/README.md` in the archive. Run `python3 link/run.py` and pass the directory it prints to `python3 link/report.py`.
+
+[All 13 rates](/downloads/noware/link/report.md) · [Summary CSV](/downloads/noware/link/summary.csv) · [Trials JSONL](/downloads/noware/link/trials.jsonl) · [Run manifest](/downloads/noware/link/manifest.json) · [Protocol](/downloads/noware/link/protocol.md)
 
 ## Reproduction
 
-Download the [source and observations](/downloads/noware/noware.tar.gz) and [SHA-256 checksums](/downloads/noware/SHA256SUMS). On Linux with Python 3.10 or later and Make, check the archive and regenerate the report from the saved rows.
+For the original seven methods, download the [source and observations](/downloads/noware/noware.tar.gz) and [SHA-256 checksums](/downloads/noware/SHA256SUMS). On Linux with Python 3.10 or later and Make, check the archive and regenerate the report from the saved rows.
 
 ```sh
 grep '  noware.tar.gz$' SHA256SUMS | sha256sum -c -
