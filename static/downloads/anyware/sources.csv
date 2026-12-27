@@ -1,0 +1,97 @@
+id,url,title,accessed,version_or_commit,claim,section,caveat,type
+Z,https://docs.0install.net/specifications/selections/,Selections files - Zero Install Docs,2026-12-27,unversioned snapshot,solver outputs launch plan,Selections,native packages remain external,upstream
+Z1,https://docs.0install.net/details/cli/,Command-line interface - Zero Install Docs,2026-12-27,unversioned snapshot,select vs download vs run,CLI,CLI variants differ,upstream
+Z3,https://docs.0install.net/basics/using-apps/,Apps - Zero Install Docs,2026-12-27,unversioned snapshot,saved XML and update,Apps,old objects still needed,upstream
+TF1,https://docs.0install.net/specifications/feed/,Feed files - Zero Install Docs,2026-12-27,unversioned snapshot,remote feed signature and digests,Signatures and implementation,key trust required,upstream
+M1,https://docs.0install.net/tools/0mirror/,0mirror - Zero Install Docs,2026-12-27,unversioned snapshot,exports feeds and keys only,Published site and status,unreleased utility,upstream
+ZA,https://docs.0install.net/tools/0export/,0export - Zero Install Docs,2026-12-27,unversioned snapshot,0export setup includes implementations,Linux,setup script requires review,upstream
+ZA3,https://docs.0install.net/details/export/,Export - Zero Install Docs,2026-12-27,unversioned snapshot,bootstrap option,Export,Windows example,upstream
+PC,https://docs.0install.net/details/cache/,Cache - Zero Install Docs,2026-12-27,unversioned snapshot,deletable local implementations,Cache,redownload assumes availability,upstream
+PS,https://github.com/0install/0install/releases,Releases · 0install/0install · GitHub,2026-12-27,unversioned snapshot,2.18 listed,Releases,no cadence inference,upstream
+N3,https://nix.dev/manual/nix/2.24/command-ref/new-cli/nix3-copy,nix copy - Nix Reference Manual,2026-12-27,2.24,copy traverses store closure,Description,2.24 experimental CLI,upstream
+NS,https://nix.dev/manual/nix/2.22/command-ref/nix-store/export,nix-store --export - Nix Reference Manual,2026-12-27,2.22,export takes explicit paths,Description,2.22,upstream
+NX3,https://nix.dev/manual/nix/2.31/command-ref/conf-file,nix.conf - Nix 2.31.6 Reference Manual,2026-12-27,2.31,trusted signatures and exceptions,require-sigs,2.31.6,upstream
+NI1,https://nix.dev/manual/nix/2.36/package-management/garbage-collection,Garbage Collection - Nix 2.36.0 Reference Manual,2026-12-27,2.36,generations protect objects,Garbage collection,2.36,upstream
+NIU2,https://nix.dev/manual/nix/2.31/command-ref/new-cli/nix3-profile.html,nix profile - Nix 2.31.6 Reference Manual,2026-12-27,2.31,profile upgrade and removal,Subcommands,2.31.6,upstream
+NIU,https://nix.dev/manual/nix/2.26/command-ref/new-cli/nix3-profile-rollback,nix profile rollback - Nix Reference Manual,2026-12-27,2.26,switch generation,Rollback,2.26,upstream
+NB2,https://nix.dev/manual/nix/2.24/command-ref/new-cli/nix3-bundle,nix bundle - Nix Reference Manual,2026-12-27,2.24,self extracting bundler,Description,2.24 experimental,upstream
+FL3,https://nix.dev/manual/nix/2.24/command-ref/new-cli/nix3-flake.html?highlight=flake,nix flake - Nix Reference Manual,2026-12-27,2.24,locks flake inputs,Lock files,2.24,upstream
+G,https://guix.gnu.org/manual/en/guix.pdf#page=76,GNU Guix Reference Manual,2026-12-27,unversioned snapshot,recursive export signed by daemon,Invoking guix archive,authorized importer needed,upstream
+GD,https://guix.gnu.org/manual/en/guix.pdf#page=50,GNU Guix Reference Manual,2026-12-27,unversioned snapshot,profile generations,Invoking guix package,Guix host,upstream
+GT1,https://guix.gnu.org/manual/en/guix.pdf#page=81,GNU Guix Reference Manual,2026-12-27,unversioned snapshot,introduction anchors commit trust,Channel authentication,not substitute trust,upstream
+GU2,https://guix.gnu.org/manual/en/guix.pdf#page=101,GNU Guix Reference Manual,2026-12-27,unversioned snapshot,relocatable namespace requirements,Invoking guix pack,kernel dependent,upstream
+O,https://oras.land/docs/commands/oras_cp/,oras cp | OCI Registry As Storage,2026-12-27,unversioned snapshot,indexes and explicit referrers copy,Examples,method dependent,upstream
+OC,https://github.com/opencontainers/image-spec/blob/main/descriptor.md,image-spec/descriptor.md at main · opencontainers/image-spec · GitHub,2026-12-27,unversioned snapshot,hash of descriptor target,Digest,external authority,upstream
+OC1,https://github.com/opencontainers/image-spec/blob/main/image-index.md?plain=1,image-spec/image-index.md at main · opencontainers/image-spec · GitHub,2026-12-27,unversioned snapshot,platform grouping,Manifests,selection separate,upstream
+I1,https://carvel.dev/imgpkg/docs/v0.40.x/commands/,Carvel - imgpkg - Commands,2026-12-27,0.40.x,explicit cosign copy and relocation,Image signatures and copy,v0.40.x,upstream
+J1,https://www.docs.zarf.dev/,What is Zarf? | Zarf,2026-12-27,unversioned snapshot,signed disconnected K3s deployment,Features,cluster prerequisites,upstream
+J,https://www.docs.zarf.dev/ref/packages/,Packages | Zarf,2026-12-27,unversioned snapshot,optional Git service,Init,config dependent,upstream
+K,https://spegel.dev/,Spegel,2026-12-27,unversioned snapshot,peer registry mirror,Overview,cache,upstream
+KM1,https://spegel.dev/docs/faq/,FAQ – Spegel,2026-12-27,unversioned snapshot,kubelet eviction,GC,pressure dependent,upstream
+F1,https://docs.flatpak.org/en/latest/usb-drives.html,USB Drives - Flatpak documentation,2026-12-27,unversioned snapshot,collection IDs and remotes on destination,Prerequisites and install,version dependent,upstream
+PF,https://docs.flatpak.org/en/latest/flatpak-command-reference.html,Flatpak Command Reference - Flatpak documentation,2026-12-27,unversioned snapshot,commit rollback,Update,object availability,upstream
+FA3,https://docs.flatpak.org/en/latest/building-introduction.html,Building Introduction - Flatpak documentation,2026-12-27,unversioned snapshot,builder manifest,Build,runtime needed,upstream
+PL2,https://docs.flatpak.org/en/latest/sandbox-permissions.html,Sandbox Permissions - Flatpak documentation,2026-12-27,unversioned snapshot,permissions,Sandbox,app dependent,upstream
+OS1,https://ostreedev.github.io/ostree/atomic-upgrades/,Atomic Upgrades | ostreedev/ostree,2026-12-27,unversioned snapshot,deployment switch,Atomic upgrades,OS level,upstream
+P,https://docs.pears.com/pear/explanation/storage-and-distribution/,Storage and distribution | Pear Docs,2026-12-27,v3,installed Corestore and lazy swarm updates,Storage,v3,upstream
+P2,https://docs.pears.com/pear/reference/pear/cli/,Command Line Interface (CLI) | Pear Docs,2026-12-27,v3,install and ship commands,CLI,v3,upstream
+PA,https://docs.pears.com/pear/how-to/manage-installed-applications/,Manage installed applications | Pear Docs,2026-12-27,v3,remove via OS,Removal,data separate,upstream
+H2,https://docs.pears.com/p2p/reference/building-blocks/hypercore/,Hypercore: Secure Append-Only Log for P2P Apps | Pear Docs,2026-12-27,unversioned snapshot,signed append log,Manifest,no retention promise,upstream
+L,https://docs.ipfs.tech/concepts/ipns/,IPNS (InterPlanetary Name System) | IPFS Docs,2026-12-27,unversioned snapshot,mutable pointer to CID,IPNS,fresh resolution separate,upstream
+LU,https://docs.ipfs.tech/concepts/persistence/,Persistence | IPFS Docs,2026-12-27,unversioned snapshot,protect from GC,Pinning,operator commitment,upstream
+Q,https://ipld.io/specs/transport/car/carv1/,IPLD ♦ CARv1 Specification,2026-12-27,unversioned snapshot,DAG roots and blocks,Header and blocks,check reachability,upstream
+GX,https://blog.ipfs.tech/83-go-ipfs-0-4-20/,go-ipfs 0.4.20 released | IPFS Blog & News,2026-12-27,unversioned snapshot,Go modules replace gx due to maintenance and UX cost,Release notes,0.4.20,upstream
+DN1,https://github.com/ipfs-shipyard/npm-on-ipfs/tree/14956f58e085c6c7c58e42645d5ab466d9635c7f,GitHub - ipfs-shipyard/npm-on-ipfs: :package: Install npm modules through IPFS! · GitHub,2026-12-27,14956f58e085c6c7c58e42645d5ab466d9635c7f,registry index over IPFS,Usage,central upstream,upstream
+S,https://radicle.dev/guides/user,Radicle User Guide,2026-12-27,unversioned snapshot,RID sharing,Clone and seed,source only,upstream
+U,https://git-scm.com/docs/git-bundle.html,Git - git-bundle Documentation,2026-12-27,unversioned snapshot,bundle prerequisites,Verify,no runtime closure,upstream
+V,https://www.bittorrent.org/beps/bep_0003.html,bep_0003.rst_post,2026-12-27,unversioned snapshot,pieces and tracker,Metainfo,BEP 3,upstream
+W1,https://docs.syncthing.net/v1.20.3/users/foldertypes,Folder Types — Syncthing v1.20.3 documentation,2026-12-27,1.20.3,receive-only redistribution,Folder types,1.20.3,upstream
+W3,https://docs.syncthing.net/users/versioning?version=v2.0.4,File Versioning — Syncthing documentation,2026-12-27,2.0.4,optional old copies,Versioning,2.0.4,upstream
+VX2,https://docs.syncthing.net/v2.1.0/users/security.html,Security Principles — Syncthing v2.1.0 documentation,2026-12-27,2.1.0,global announcements,Discovery,2.1.0,upstream
+A,https://github.com/freenet/atlas/tree/0b53464c3d1a525b5a8eec4138c42006dc509323,GitHub - freenet/atlas: Atlas - decentralized discovery layer for Freenet (work-in-progress RFC) · GitHub,2026-12-27,0b53464c3d1a525b5a8eec4138c42006dc509323,discovery index can go stale after re-key,README migration,work in progress,upstream
+B,https://freenet.org/build/manual/publish-a-website/,Publish a Static Website | Freenet,2026-12-27,unversioned snapshot,UI in contract with updates,Static sites,not historic proof,upstream
+FI1,https://freenet.org/build/manual/components/contracts/,Contracts | Freenet,2026-12-27,unversioned snapshot,read and merge,Contract state,contract-specific,upstream
+BR1,https://freenet.org/build/manual/components/delegates/,Delegates | Freenet,2026-12-27,unversioned snapshot,delegate private state,Messages,separate local trust,upstream
+C,https://developer.holochain.org/build/application-structure/,Application Structure,2026-12-27,unversioned snapshot,DNA bound to agent,Cells,identity local,upstream
+D3,https://manpages.debian.org/unstable/apt-offline/apt-offline.8.en.html,apt-offline(8) — apt-offline — Debian unstable — Debian Manpages,2026-12-27,unversioned snapshot,offline staged requests,set get install,Debian unstable,upstream
+E2,https://manpages.debian.org/trixie/apt/apt-secure.8.en.html,apt-secure(8) — apt — Debian trixie — Debian Manpages,2026-12-27,unversioned snapshot,archive authenticates indexes,Chain of trust,trixie,upstream
+T,https://theupdateframework.github.io/specification/latest/,The Update Framework Specification,2026-12-27,unversioned snapshot,expiry checked at update start time,Update workflow,rolling spec,upstream
+UP1,https://uptane.org/learn-more/design,Uptane Design | Uptane,2026-12-27,unversioned snapshot,vehicle manifest selects images,Director,ECU scope,upstream
+UP2,https://uptane.org/docs/1.0.0/standard/uptane-standard,Uptane Standard 1.0.0 | Uptane,2026-12-27,1.0.0,secure time or attestation,Time,1.0.0,upstream
+SG3,https://docs.sigstore.dev/about/bundle/,Sigstore Bundle Format - Sigstore,2026-12-27,unversioned snapshot,signature and time evidence,Bundle,trust root separate,upstream
+SI,https://docs.sigstore.dev/about/security/,Security Model - Sigstore,2026-12-27,unversioned snapshot,trusted keys and log,Trust root,policy separate,upstream
+IT,https://in-toto.io//docs/getting-started/,Getting started | in-toto,2026-12-27,unversioned snapshot,signed steps and links,Layout,functionaries trusted,upstream
+SL1,https://slsa.dev/spec/v1.2/build-provenance,SLSA • Build: Provenance,2026-12-27,1.2,build provenance,Purpose,1.2,upstream
+AP1,https://docs.appimage.org/reference/best-practices.html?highlight=glibc,Best practices — AppImage documentation,2026-12-27,unversioned snapshot,glibc compatibility floor,Libraries,host dependent,upstream
+CA1,https://github.com/axodotdev/cargo-dist/tree/96b686daf95ec7cefa58e1a4a83d3772ccbe4f91,GitHub - axodotdev/cargo-dist: 📦 shippable application packaging · GitHub,2026-12-27,96b686daf95ec7cefa58e1a4a83d3772ccbe4f91,tarballs and installers,Build,no retention inference,upstream
+ME1,https://www.rfc-editor.org/rfc/rfc5854.html,The Metalink Download Description Format,2026-12-27,unversioned snapshot,locations and hashes,url and pieces,RFC5854,upstream
+SW1,https://www.softwareheritage.org/software-heritage-faq/,FAQ - Software Heritage,2026-12-27,unversioned snapshot,source archive does not seek binaries,Binaries,incidental inclusion,upstream
+RE,https://link.springer.com/article/10.1007/s10664-020-09851-6,"Publish or perish, but do not forget your software artifacts",2026-12-27,article 09851-6,persistent archiving recommended,Findings,research artifacts,study
+DS,https://plan9.io/sys/man/vol1.pdf#page=197,Plan 9™Programmer’s Manual,2026-12-27,unversioned snapshot,file sync and conflict choice,replica,historical manual,upstream
+AN,https://www.hp.com/us-en/tech-takes/software/comparison/hp-anyware-end-of-life-rgs-replacement.html,HP Anyware End of Life: What Professional Workstation Teams Should Know About Moving to HP RGS | HP® Official Site,2026-12-27,unversioned snapshot,HP remote software uses name,Title,no clearance,upstream
+OI3,https://docs.openssl.org/3.5/man1/openssl-dgst/,openssl-dgst - OpenSSL Documentation,2026-12-27,3.5,detached verify,Options,3.5,upstream
+X1,https://discourse.nixos.org/t/more-airgap-questions/38748,More airgap questions - Help - NixOS Discourse,2026-12-27,unversioned snapshot,fixed-output mirroring advice,Airgap,proposal,user report
+Y1,https://github.com/flatpak/flatpak-docs/issues/637,Installing flatpak from create-usb isn't obvious · Issue #637 · flatpak/flatpak-docs · GitHub,2026-12-27,unversioned snapshot,remote key setup confusion,Description,single report,user report
+HI1,https://github.com/flatpak/flatpak/issues/5484,[Bug]: Unable to install from USB on air-gapped computer · Issue #5484 · flatpak/flatpak · GitHub,2026-12-27,unversioned snapshot,Audacity USB attempt,Steps,one setup,user report
+PR1,https://discourse.nixos.org/t/nix-copy-doesnt-copy-everything/55464,Nix copy doesn't copy everything? - Help - NixOS Discourse,2026-12-27,unversioned snapshot,devShell copy workaround,bashInteractive,version specific,user report
+PR3,https://discourse.nixos.org/t/using-nixos-in-an-isolated-environment/3369,Using NixOS in an isolated environment - Help - NixOS Discourse,2026-12-27,unversioned snapshot,smooth local cache after bootstrap,Everyday installation,one site,user report
+ZZ1,https://github.com/carvel-dev/imgpkg/issues/55,Create a bundle or image directly as a tar file · Issue #55 · carvel-dev/imgpkg · GitHub,2026-12-27,unversioned snapshot,request direct tar output,Description,historical,user report
+FG,https://github.com/a-h/flakegap/tree/c658d6b8fdde8c4672ce373096f36ef9ae9260f0,GitHub - a-h/flakegap: Take a Flake and package it for deployment across an airgap. · GitHub,2026-12-27,c658d6b8fdde8c4672ce373096f36ef9ae9260f0,flake transfer and signature friction,README,do not bypass trust,upstream
+LAY,https://github.com/opencontainers/image-spec/blob/v1.1.1/image-layout.md,OCI Image Layout,2026-12-27,1.1.1,archive or shared filesystem,Content,traverse blobs,upstream
+OLD,https://github.com/whyrusleeping/gx/tree/4f048f2b0c6c09c21889b11e1c06777752220b9e,gx,2026-12-27,4f048f2b0c6c09c21889b11e1c06777752220b9e,IPFS package manager,README Dependencies,historical,upstream
+BE,,Berth checkout,2026-12-27,local,local namespaces and signed site replacement,Local documentation,Not distributed,local source
+TR,,Tributary checkout,2026-12-27,local,demo path and live risks,Local documentation,Not distributed,local source
+HP2,https://github.com/freenet/freenet-core/issues/3465,Contract PUT operations report timeout/failure but succeed locally; propagation unreliable · Issue #3465 · freenet/freenet-core · GitHub,2026-12-27,unversioned snapshot,timeouts despite local state,PUT failures,different release and command,user report
+GS,https://guix.gnu.org/manual/en/guix.pdf#page=71,GNU Guix Reference Manual,2026-12-27,unversioned snapshot,commit pin,Invoking guix time-machine,needs objects,upstream
+LA,https://github.com/opencontainers/image-spec/blob/main/image-layout.md,image-spec/image-layout.md at main · opencontainers/image-spec · GitHub,2026-12-27,unversioned snapshot,external fulfillment permitted,Blobs,main branch,upstream
+AB,https://github.com/ipfs-shipyard/ipfs-npm-registry-mirror,GitHub - ipfs-shipyard/ipfs-npm-registry-mirror: Clone the NPM registry into IPFS · GitHub,2026-12-27,unversioned snapshot,archived July 31 2026,Archive banner,cause unknown,upstream
+FN,https://docs.flatpak.org/en/latest/flatpak-command-reference.html?highlight=uninstall,Flatpak Command Reference - Flatpak documentation,2026-12-27,unversioned snapshot,explicit data deletion,Uninstall,latest manual,upstream
+KN2,https://nix.dev/manual/nix/2.36/store/derivation/outputs/input-address.html,Input-addressing derivation outputs - Nix 2.36.0 Reference Manual,2026-12-27,2.36,path from derivation,Input addressing,2.36,upstream
+KN,https://nix.dev/manual/nix/2.28/protocols/json/store-object-info.html,Store Object Info - Nix 2.28.8 Reference Manual,2026-12-27,2.28,NAR identity field,narHash,2.28,upstream
+GP3,https://github.com/rickysarraf/apt-offline/issues/229,"How to determine which errors are fatal from ""Some items failed to download. Downloaded data may be incomplete""? · Issue #229 · rickysarraf/apt-offline · GitHub",2026-12-27,unversioned snapshot,missing translations may be nonfatal,Comments,one issue,user report
+CC,https://www.freedesktop.org/software/systemd/man/258/portablectl.html,portablectl,2026-12-27,258,host unit registration,Attach,258,upstream
+OBS1,/downloads/anyware/trials.csv,Recorded observations,2026-12-27,0install 2.18,paired launch and negative controls,trials 1 to 3,single host,observed
+OBS2,/downloads/anyware/trials.csv,Recorded observations,2026-12-27,local dist,demo and missing library,trials 1 to 3,single host,observed
+OBS3,/downloads/anyware/trials.csv,Recorded observations,2026-12-27,2.24.9,object reuse and GC,trials 1 to 3,single host,observed
+OBS5,/downloads/anyware/trials.csv,Recorded observations,2026-12-27,fdev 0.3.344,current site readback,trials 1 to 3,single host,observed
+OBS6,/downloads/anyware/trials.csv,Recorded observations,2026-12-27,fdev 0.3.344,late reader and timeouts,trials 1 to 3,single host,observed

@@ -29,3 +29,11 @@ python3 -m json.tool public/research.json
 ```
 
 The /atom.xml publication feed provides title, author, update date, abstract and the local record URL. Category terms give the publication ID, type and optional experiment slug. Dates use midnight UTC. Build with make check before release. The fixtures publish only in an isolated temporary directory.
+
+## Anyware
+
+The EXP–011 bundle sets Zola’s path to anyware so the archive, rotating feature and JSON catalog point straight to /anyware/. Keep the route out of data/projects.toml, which is for externally built sites. The optional guide_links array pairs button labels with heading IDs.
+
+Refresh static/downloads/anyware/ only after reviewing each file against the 2026-12-27 study or its successor. Copy comparison.csv, experiments/run.py and experiments/zero.sh individually. Derive sources.csv from evidence.csv with Python’s csv module. Remove local source URLs, revisions and paths for TR and BE. Point OBS records at /downloads/anyware/trials.csv. Keep the IDs intact. Transcribe only the named per-trial measures from raw.txt, demo.txt, nix.txt, recheck.txt and rechecklate.txt. In nix.txt count paths on import. In the lab compare state hashes and count writer timeouts independently. Never include logs, local paths, executables or trust material.
+
+Review cells for spreadsheet formulas. Run make check to verify counts, distinct keys, evidence references and links, then run the built run.py in an empty temporary directory on the supported base. Update the article and assertions together if the 96 records or 29 comparison rows change. The static downloads ship unchanged through make build. A normal checkout needs no study files.

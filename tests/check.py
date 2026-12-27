@@ -1,11 +1,12 @@
 """Audit rendered pages and machine-readable outputs, entirely offline."""
+import csv
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
 import xml.etree.ElementTree as ET
 
-from catalog import catalog, config, records
+from catalog import catalog, config, records, record_path
 from projects import registry
 
 # Enabled project indexes are checksum-verified during Pages assembly after Zola.
@@ -74,7 +75,7 @@ for p in pages.values():
             assert unquote(ref.fragment) in pages[path].ids, (p.path, link)
 for section in ("research", "publications"):
     for slug, record in records(section).items():
-        path = f"/{section}/{slug}/"
+        path = record_path(section, slug, record)
         assert (path in pages) == (not record.get("draft")), path
         if section == "research" and path in pages and f"/{slug}/" in mounts:
             assert f"/{slug}/" in pages[path].links, path
@@ -83,3 +84,45 @@ for section in ("research", "publications"):
         elif record["extra"].get("featured"):
             assert pages["/"].links.count(path) == (1 if record["extra"].get("application_available") else 2)
 print(len(pages), "HTML documents checked including links, fragments, metadata and drafts")
+
+# One catalog record, one canonical article, no external project mount.
+route = "/anyware/"
+assert next(x for x in data["experiments"] if x["slug"] == "anyware")["url"] == route
+for parent in ("/", "/research/", "/departments/"):
+    assert route in pages[parent].links
+assert base + route in (public / "sitemap.xml").read_text()
+assert {"experiments", "delivery-recipe", "reproduction", "open-questions", "decision"} <= pages[route].ids
+article = (public / "anyware/index.html").read_text()
+observed, questions = article.split('id="open-questions"')
+assert "Three runs showed DEMO and Placeville" in observed
+assert "Document the workflow" in observed
+assert "Physical USB" in questions and "Historical Freenet recovery" in questions
+
+
+def download(name):
+    url = "/downloads/anyware/" + name
+    assert url in pages[route].links
+    return public / url.lstrip("/")
+
+
+def rows(name):
+    with download(name).open(newline="") as stream:
+        result = list(csv.DictReader(stream, strict=True))
+    for row in result:
+        assert None not in row and None not in row.values()
+        for value in row.values():
+            assert not value.lstrip().startswith(("=", "+", "-", "@", "file:"))
+    return result
+
+
+sources = rows("sources.csv")
+ids = {row["id"] for row in sources}
+comparison = rows("comparison.csv")
+assert len(ids) == len(sources) == 96 and "96 evidence records" in article
+assert len({row["project"] for row in comparison}) == len(comparison) == 29
+assert "29 comparison rows" in article
+assert all(set(row["evidence"].split()) <= ids for row in comparison)
+trials = rows("trials.csv")
+assert {row["id"] for row in trials} == {row["id"] for row in sources if row["type"] == "observed"}
+for name in ("run.py", "zero.sh"):
+    assert download(name).stat().st_size > 0

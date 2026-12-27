@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <title>One release, two routes</title>
+  <desc>The first recipient used local HTTP. After shutdown a second recipient used a saved copy in a simulated USB directory.</desc>
+  <defs>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path d="M-1 1L1 -1M0 9L9 0M8 10L10 8" stroke="#1014d8" stroke-width="2"/>
+    </pattern>
+    <g id="parcel" stroke="#1014d8" stroke-width="4" stroke-linejoin="round">
+      <path fill="white" d="M0 36L76 0l76 36v88l-76 38-76-38Z"/>
+      <path fill="url(#hatch)" d="M76 74l76-38v88l-76 38Z"/>
+      <path fill="none" d="M0 36l76 38v88"/>
+      <path fill="#ffe86b" d="M29 22l19-9 77 37v30l-19 10V60Z"/>
+      <path fill="white" d="M13 69l47 23v36l-47-23Z"/>
+      <path d="M22 83l28 14m-28-3 17 9"/>
+    </g>
+    <g id="arrow" fill="none" stroke="#1014d8" stroke-width="6"><path d="M0 0h120m-23-22 23 22-23 22"/></g>
+  </defs>
+  <rect width="900" height="600" fill="white"/>
+  <g stroke="#1014d8" fill="none">
+    <path stroke-width="4" d="M40 44H860V556H40Z"/>
+    <path stroke-width="2" d="M40 116H860M40 484H860M285 116V484"/>
+    <path stroke-width="2" stroke-dasharray="9 9" d="M285 300H860"/>
+    <path stroke-width="4" d="M252 298h100v-90h58m-58 90v92h58"/>
+  </g>
+  <use href="#parcel" x="86" y="217"/>
+  <use href="#arrow" x="580" y="208"/>
+  <use href="#arrow" x="580" y="390"/>
+  <g fill="#1014d8" font-family="monospace" font-size="36" font-weight="bold">
+    <text x="74" y="93">TEST / 001</text>
+    <text x="825" y="93" text-anchor="end">DELIVERY RECORD</text>
+    <text x="492" y="219" text-anchor="middle">HTTP</text>
+    <text x="492" y="401" text-anchor="middle">USB*</text>
+    <text x="775" y="219" text-anchor="middle">OK</text>
+    <text x="775" y="401" text-anchor="middle">OK</text>
+    <text x="74" y="534" font-size="32">* SIMULATED</text>
+    <g transform="rotate(-6 483 285)">
+      <rect x="365" y="261" width="236" height="58" fill="white" stroke="#1014d8" stroke-width="4"/>
+      <text x="483" y="302" text-anchor="middle">HOST OFF</text>
+    </g>
+    <text x="825" y="534" text-anchor="end" font-size="32">SAME BYTES</text>
+  </g>
+</svg>

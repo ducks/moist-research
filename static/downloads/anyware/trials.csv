@@ -1,0 +1,70 @@
+id,experiment,trial,measure,value,unit
+OBS1,000,1,tar http transfer,20625,bytes
+OBS1,000,2,tar http transfer,20624,bytes
+OBS1,000,3,tar http transfer,20625,bytes
+OBS1,000,1,tar usb transfer,20625,bytes
+OBS1,000,2,tar usb transfer,20624,bytes
+OBS1,000,3,tar usb transfer,20625,bytes
+OBS1,000,1,zero http transfer,21308,bytes
+OBS1,000,2,zero http transfer,21308,bytes
+OBS1,000,3,zero http transfer,21308,bytes
+OBS1,000,1,zero usb transfer,21308,bytes
+OBS1,000,2,zero usb transfer,21308,bytes
+OBS1,000,3,zero usb transfer,21308,bytes
+OBS1,001,1,program SHA-256,4f571d9ed48e4d5c82a49854db4729b460095e3d18c0809247d3fcb28f47025b,SHA-256
+OBS1,001,2,program SHA-256,4f571d9ed48e4d5c82a49854db4729b460095e3d18c0809247d3fcb28f47025b,SHA-256
+OBS1,001,3,program SHA-256,4f571d9ed48e4d5c82a49854db4729b460095e3d18c0809247d3fcb28f47025b,SHA-256
+OBS1,001,1,resource SHA-256,e7c252220679cc89f77edabc0e3110fc1e2fb5c461299b99dc5c0981e5379eb3,SHA-256
+OBS1,001,2,resource SHA-256,e7c252220679cc89f77edabc0e3110fc1e2fb5c461299b99dc5c0981e5379eb3,SHA-256
+OBS1,001,3,resource SHA-256,e7c252220679cc89f77edabc0e3110fc1e2fb5c461299b99dc5c0981e5379eb3,SHA-256
+OBS1,001,1,tar http transfer,30940,bytes
+OBS1,001,2,tar http transfer,30941,bytes
+OBS1,001,3,tar http transfer,30940,bytes
+OBS1,001,1,tar usb transfer,30940,bytes
+OBS1,001,2,tar usb transfer,30941,bytes
+OBS1,001,3,tar usb transfer,30940,bytes
+OBS1,001,1,zero http transfer,32131,bytes
+OBS1,001,2,zero http transfer,32131,bytes
+OBS1,001,3,zero http transfer,32130,bytes
+OBS1,001,1,zero usb transfer,32131,bytes
+OBS1,001,2,zero usb transfer,32131,bytes
+OBS1,001,3,zero usb transfer,32130,bytes
+OBS2,002,1,demo exit,0,status
+OBS2,002,2,demo exit,0,status
+OBS2,002,3,demo exit,0,status
+OBS2,002,1,missing libgcc,1,exit status
+OBS2,002,2,missing libgcc,1,exit status
+OBS2,002,3,missing libgcc,1,exit status
+OBS2,002,1,staged files,5745008,bytes
+OBS2,002,2,staged files,5745008,bytes
+OBS2,002,3,staged files,5745008,bytes
+OBS3,003,1,install A,2,store paths copied
+OBS3,003,2,install A,2,store paths copied
+OBS3,003,3,install A,2,store paths copied
+OBS3,003,1,restore A,0,store paths copied
+OBS3,003,2,restore A,0,store paths copied
+OBS3,003,3,restore A,0,store paths copied
+OBS3,003,1,upgrade B,1,store paths copied
+OBS3,003,2,upgrade B,1,store paths copied
+OBS3,003,3,upgrade B,1,store paths copied
+OBS5,005,1,initial,65f3847d9a053ff13b134e5dda3e5ee213b6fd122fbe6fced48a0cb21a805840,state SHA-256
+OBS5,005,2,initial,58b173a944de1e6a9bffe6fa649454fc557ece11a6bf1a4edef4bc5d16d0d6b0,state SHA-256
+OBS5,005,3,initial,781657d982408d1024d15ac8be1176ea0f38c06fb2f2454ce865d65b0b00d8d8,state SHA-256
+OBS5,005,1,reader,c47aeb6b1eaf1bf5a864d17332c47bd92c856f29052baeb158d1bae56f4889a2,state SHA-256
+OBS5,005,2,reader,543e0eb134661ce17e18b28e92763b4aafa6dcbe69101656ba1bffd32552a2e0,state SHA-256
+OBS5,005,3,reader,89de4f2ccd24665c7f29be487e2af5d906c645e0de75c8d5625ffb4f2ef5d1b5,state SHA-256
+OBS5,005,1,updated,c47aeb6b1eaf1bf5a864d17332c47bd92c856f29052baeb158d1bae56f4889a2,state SHA-256
+OBS5,005,2,updated,543e0eb134661ce17e18b28e92763b4aafa6dcbe69101656ba1bffd32552a2e0,state SHA-256
+OBS5,005,3,updated,89de4f2ccd24665c7f29be487e2af5d906c645e0de75c8d5625ffb4f2ef5d1b5,state SHA-256
+OBS6,005,1,initial,f5de19e63afb02243c894247b7ccc97f239dcaf31e4a2d3000385ad76ea130ae,state SHA-256
+OBS6,005,2,initial,c97f6a854fa8f9958961ff2374e970e3538cc7d4f7f326e97b469e14ecff23e9,state SHA-256
+OBS6,005,3,initial,0279b7a6f9b30dc5511f782bb694b28d55e961cf05d186f5f5f62003a291fc17,state SHA-256
+OBS6,005,1,reader,a10054f77bb1754e236bdd81b922b7e120aa2305656ef365aad93d7cea11422a,state SHA-256
+OBS6,005,2,reader,2e71caa7dee784e7e342f088c70b60f7eef91389bdd6febc1fc6d4b420bf4c98,state SHA-256
+OBS6,005,3,reader,94f2727ebb967f18b73acef72ef87f55d3b993f2756c48c2afa2596bdaf0bf36,state SHA-256
+OBS6,005,1,updated,a10054f77bb1754e236bdd81b922b7e120aa2305656ef365aad93d7cea11422a,state SHA-256
+OBS6,005,2,updated,2e71caa7dee784e7e342f088c70b60f7eef91389bdd6febc1fc6d4b420bf4c98,state SHA-256
+OBS6,005,3,updated,94f2727ebb967f18b73acef72ef87f55d3b993f2756c48c2afa2596bdaf0bf36,state SHA-256
+OBS6,005,1,writer timeouts,2,timeouts
+OBS6,005,2,writer timeouts,2,timeouts
+OBS6,005,3,writer timeouts,2,timeouts
