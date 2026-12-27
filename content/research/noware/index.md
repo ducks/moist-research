@@ -34,7 +34,7 @@ fn main() {}
 
 With the final newline, the source occupied 13 bytes. The Rust compiler returned a 1,433,176-byte executable. It included the runtime, kept its symbols and needed no shared libraries. We used the same executable throughout.
 
-[Follow-up · When does compression pay?](#compression)
+[Follow-up · When does compression pay?](#compression) · [How many recipients?](#reuse)
 
 ## Delivery
 
@@ -123,6 +123,41 @@ python3 link/report.py link/results
 For fresh measurements, see `link/README.md` in the archive. Run `python3 link/run.py` and pass the directory it prints to `python3 link/report.py`.
 
 [All 13 rates](/downloads/noware/link/report.md) · [Summary CSV](/downloads/noware/link/summary.csv) · [Trials JSONL](/downloads/noware/link/trials.jsonl) · [Run manifest](/downloads/noware/link/manifest.json) · [Protocol](/downloads/noware/link/protocol.md)
+
+## Reuse
+
+Nothing became cheaper when we shared it.
+
+At **100 Mbit/s**, making an archive and delivering it once took **8.64 ms longer** than sending the executable. By the time the second recipient finished, the archive had saved **41.60 ms** in total. Gzip lost the first delivery in every comparison and won the two-recipient batch in all 30.
+
+We made one gzip tar per batch, then sent it to fresh recipients one at a time. In the matching batch we sent the same executable directly. We started the clock before packaging and read it after each program exited. The two-recipient reading includes the first delivery.
+
+| Cap (Mbit/s) | Recipients | Median difference | Gzip wins |
+| ---: | ---: | ---: | ---: |
+| 100 | 2 | −41.60 ms | 30/30 |
+| 150 | 2 | −1.32 ms | 17/30 |
+| 250 | 5 | −8.56 ms | 22/30 |
+| 500 | 6 | +56.60 ms | 0/30 |
+
+Each row shows the first count where the median paired difference favored gzip, or the largest count tested if it never did. At 150 Mbit/s, two recipients were a close call. With three, gzip won 28 of 30 pairs. At 500 Mbit/s it never caught up within six deliveries.
+
+All 1,140 measured launches passed. These batches used the same paced loopback setup as the compression study. We opened connections before timing and sent no two files concurrently. Downloads in parallel could give a different answer.
+
+### Repeat the reuse study
+
+Download the [source and batch records](/downloads/noware/reuse/noware-reuse.tar.gz) and [checksums](/downloads/noware/reuse/SHA256SUMS) into a fresh directory. With Python 3.10 or later, run the following commands.
+
+```sh
+grep '  noware-reuse.tar.gz$' SHA256SUMS | sha256sum -c -
+tar -xzf noware-reuse.tar.gz
+cd noware-reuse
+python3 reuse/test_reuse.py
+python3 reuse/summarize.py reuse/results
+```
+
+For a fresh run, see `reuse/README.md` in the archive.
+
+[All recipient counts](/downloads/noware/reuse/report.md) · [Summary CSV](/downloads/noware/reuse/summary.csv) · [Batch JSONL](/downloads/noware/reuse/batches.jsonl) · [Run manifest](/downloads/noware/reuse/manifest.json) · [Protocol](/downloads/noware/reuse/protocol.md)
 
 ## Reproduction
 

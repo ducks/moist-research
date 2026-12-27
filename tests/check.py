@@ -227,3 +227,50 @@ for clock, bracket in [("once", "80 and 90"), ("ttn", "550 and 575")]:
     for cap in (60, 80, 90, 100, 500, 550, 575, 1000):
         assert f"{by_rate[cap,clock]:+.2f} ms".replace("-", "−") in article
 print("Noware compression downloads and both clocks checked against 390 pairs")
+
+# Cumulative reuse study
+reuse = folder / "reuse"
+assert "reuse" in pages[route].ids
+names = (names - {"noware-link.tar.gz","trials.jsonl"}) | {"noware-reuse.tar.gz","batches.jsonl"}
+checksums = {name: digest for digest, name in
+             (line.split() for line in (reuse / "SHA256SUMS").read_text().splitlines())}
+assert set(checksums) == names
+for name in names | {"SHA256SUMS"}:
+    assert "/downloads/noware/reuse/" + name in pages[route].links
+    if name in checksums:
+        assert hashlib.sha256((reuse / name).read_bytes()).hexdigest() == checksums[name]
+study = json.loads((reuse / "manifest.json").read_bytes())
+assert study["complete"] and study["raw_sha256"] == checksums["batches.jsonl"]
+assert study["payload"]["sha256"] == manifest["payload"]["sha256"]
+with tarfile.open(reuse / "noware-reuse.tar.gz") as package:
+    for member in package:
+        assert member.isfile() and member.name.startswith("noware-reuse/") and ".." not in Path(member.name).parts
+    for name, digest in study["sources"].items():
+        assert hashlib.sha256(package.extractfile("noware-reuse/" + name).read()).hexdigest() == digest
+    for name in names - {"noware-reuse.tar.gz"}:
+        prefix = "reuse/" if name == "protocol.md" else "reuse/results/"
+        assert package.extractfile("noware-reuse/" + prefix + name).read() == (reuse / name).read_bytes()
+batches = [json.loads(line) for line in (reuse / "batches.jsonl").read_text().splitlines()]
+assert len(batches) == len({b["id"] for b in batches}) == 272
+times = {}
+for b in batches:
+    assert b["run"] == study["run"] and b["status"] == "passed" and b["cleanup"]
+    for n, d in enumerate(b["deliveries"], 1):
+        assert d["exit"] == d["stdout_B"] == d["stderr_B"] == 0
+        assert d["installed"] == study["payload"]["sha256"]
+        if b["block"] > 0:
+            times[b["rate"], b["block"], b["method"], n] = d["elapsed_ns"]
+assert len(times) == 1140
+with (reuse / "summary.csv").open(newline="") as stream:
+    rows = list(csv.DictReader(stream))
+assert len(rows) == 19
+for row in rows:
+    for value in row.values():
+        float(value)
+    rate, n = int(row["cap_Mbps"]), int(row["recipients"])
+    delta = [times[rate, b, "gzip", n] - times[rate, b, "raw", n] for b in range(1, 31)]
+    assert median(delta) == float(row["paired_median_ns"])
+    assert sum(d < 0 for d in delta) == int(row["gzip_wins"])
+    if (rate, n) in [(100, 2), (150, 2), (250, 5), (500, 6)]:
+        assert f"{median(delta)/1e6:+.2f} ms".replace("-", "−") in article
+print("Noware reuse archive and 1,140 measured deliveries verified")
