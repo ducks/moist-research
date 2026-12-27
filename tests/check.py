@@ -1,5 +1,8 @@
 """Audit rendered pages and machine-readable outputs, entirely offline."""
 import csv
+import hashlib
+from statistics import median
+import tarfile
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -126,3 +129,49 @@ trials = rows("trials.csv")
 assert {row["id"] for row in trials} == {row["id"] for row in sources if row["type"] == "observed"}
 for name in ("run.py", "zero.sh"):
     assert download(name).stat().st_size > 0
+
+# EXP–012. Check the actual downloads without running code from the archive.
+route = "/noware/"
+assert next(x for x in data["experiments"] if x["slug"] == "noware")["url"] == route
+assert all(route in pages[parent].links for parent in ["/", "/research/", "/departments/"])
+assert route not in mounts and "/anyware/" in pages[route].links
+folder = public / "downloads/noware"
+names = {"manifest.json", "trials.jsonl", "summary.csv", "protocol.md", "report.md", "noware.tar.gz"}
+assert all("/downloads/noware/" + name in pages[route].links for name in names | {"SHA256SUMS"})
+checksums = {name: digest for digest, name in
+             (line.split() for line in (folder / "SHA256SUMS").read_text().splitlines())}
+assert set(checksums) == names
+for name, digest in checksums.items():
+    assert hashlib.sha256((folder / name).read_bytes()).hexdigest() == digest
+manifest = json.loads((folder / "manifest.json").read_bytes())
+assert manifest["complete"] and manifest["raw_sha256"] == checksums["trials.jsonl"]
+with tarfile.open(folder / "noware.tar.gz") as package:
+    for member in package:
+        assert member.isfile() and member.name.startswith("noware/") and ".." not in Path(member.name).parts
+    for name, meta in manifest["config"]["files"].items():
+        assert hashlib.sha256(package.extractfile("noware/" + name).read()).hexdigest() == meta["sha256"]
+    assert package.extractfile("noware/workload/src/main.rs").read() == b"fn main() {}\n"
+    for name in names - {"noware.tar.gz"}:
+        subdir = "docs/" if name == "protocol.md" else "results/example/"
+        assert package.extractfile("noware/" + subdir + name).read() == (folder / name).read_bytes()
+observations = [json.loads(line) for line in (folder / "trials.jsonl").read_text().splitlines()]
+assert len(observations) == len({row["id"] for row in observations}) == 178
+assert all(row["status"] == "passed" and row["cleanup"] and row["exit"] == 0 and
+           row["installed_sha256"] == manifest["payload"]["sha256"] for row in observations)
+measured = {(r["lane"], r["block"]): r["ns"] for r in observations if r["block"] > 0}
+assert len(measured) == 150
+article = (public / "noware/index.html").read_text()
+with (folder / "summary.csv").open(newline="") as stream:
+    summary = list(csv.DictReader(stream))
+assert {int(row["lane"]) for row in summary} == set(range(7))
+for row in summary:
+    assert all(not value.lstrip().startswith(("=", "+", "-", "@", "file:")) for value in row.values())
+    lane = int(row["lane"])
+    values = [ns[row["metric"]] for (i, _), ns in measured.items() if i == lane]
+    assert len(values) == int(row["n"]) == (30 if lane < 4 else 10)
+    assert median(values) == float(row["median_ns"])
+    assert f"{median(values)/1e6:.2f} ms" in article
+for first, second, clock, count in [(3, 1, "ttn", 30), (3, 2, "ttn", 30), (6, 5, "launch", 10)]:
+    diff = [measured[first, b][clock] - measured[second, b][clock] for b in range(1, count + 1)]
+    assert f"{median(diff)/1e6:.2f} ms" in article
+print("Noware downloads, source hashes, lane medians and paired comparisons checked")

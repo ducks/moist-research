@@ -1,0 +1,286 @@
+{
+  "available": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "blocked": {},
+  "builds": [
+    {
+      "command": "cargo build --frozen --release --target x86_64-unknown-linux-gnu --target-dir target",
+      "flags": "-C target-feature=+crt-static",
+      "ns": 112473553,
+      "status": 0
+    }
+  ],
+  "clocks": "perf_counter_ns wall intervals. Build from Cargo invocation to release output. Prepare from packaging through ready artifact, nested sign time. Transfer from first local copy/import to receipt. Activate includes native verification then extraction or symlink, nested verify time. Launch from invocation (including container creation) through observed completion and status capture. TTN directly spans transfer through launch. Retain outer minus disjoint phases as gap. 000 and preloaded 005/006 have launch only. Setup separate. Cleanup spans owned removal and absence checks. No overhead subtraction or CPU inference. See accounting.md for scope.\n\n## 2026-12-27 amendment before combined run\n\nThe initial 000 and 000\u2013004 development series remain separate in runs. A preliminary renderer pooled launch durations during adapter development. Disregard that display, regenerate by condition only. Observed ext4 via df, although stat -f reports ext2/ext3. Use findmnt for the trial filesystem. Both container controls succeeded on the authorized local development daemon. Use docker image import of one-file rootfs to avoid persistent builder cache. Separate daemon logs and post-exit state inspection from CLI wall time. Nix store add-path preserves the exact single file without derivation evaluation. Count the complete file cache, not read traffic. Record setup, per-trial cleanup and machine load snapshots. No change to sample selection.",
+  "complete": true,
+  "config": {
+    "compile": [
+      "cargo",
+      "rustc",
+      "linker",
+      "CRT",
+      "0 third-party crates"
+    ],
+    "files": {
+      "Makefile": {
+        "lines": 24,
+        "sha256": "79fd69af3321fd2891bd79692827659735306b39934ce3e8cac815bacb00135f"
+      },
+      "harness/config.py": {
+        "lines": 46,
+        "sha256": "1065e462f75ecf1cb05b3a74a1bfa33cac1248e9095dadbb279dec097c849503"
+      },
+      "harness/container_lane.py": {
+        "lines": 133,
+        "sha256": "c61a07b7723b8f4286f066fa749190f1e7f322747dd57c8ce02f87c6fc8a1c36"
+      },
+      "harness/core.py": {
+        "lines": 294,
+        "sha256": "6c88fd37ee070ba820074665b8851ddcd8c602eb01f5010ca4b85578c6f9687d"
+      },
+      "harness/delivery.py": {
+        "lines": 64,
+        "sha256": "ad498c73c0b6db113ae8d5a8dca0609aec23e1b93b9d5e15196c5b66245645d9"
+      },
+      "harness/render.py": {
+        "lines": 292,
+        "sha256": "6c012aeb4e260cec9fe245d3b9b2e5867b54ecdab0f837309d70e9d87604dc2d"
+      },
+      "harness/report.py": {
+        "lines": 146,
+        "sha256": "ffa4b328c0f4115cdfb85494545a7dd9de8c5773e763935cf6149bd3fcfb120d"
+      },
+      "harness/study.py": {
+        "lines": 179,
+        "sha256": "998bf0466ce4ffdd276f495f4bc2cec16d060fd134afe5dba1ebf60e07cd7e9a"
+      },
+      "recipes/__init__.py": {
+        "lines": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "recipes/archive.py": {
+        "lines": 31,
+        "sha256": "be69c163d34b668bc76b72b0119da48a51ccc9b63ad1593092f69c4d1abb206c"
+      },
+      "recipes/compose.yaml": {
+        "lines": 9,
+        "sha256": "987e358b62b69cad6315f9c53cb7f1d029b0759c6350751d4321daae4af2ca78"
+      },
+      "recipes/engine.py": {
+        "lines": 55,
+        "sha256": "6e6ba6ad50ac25b730d625060c9d21e2b50f06708f7f3301b2832d63eb9d0abf"
+      },
+      "recipes/sign.py": {
+        "lines": 40,
+        "sha256": "62934f1206204e1808b291b15b1e4c1077bda350a000b014ce51c88a68977b00"
+      },
+      "recipes/store.py": {
+        "lines": 48,
+        "sha256": "404c47d7a093b105764b9bf74780ca27c26da387b781c0b14e7545246a22179f"
+      },
+      "recipes/stream.py": {
+        "lines": 5,
+        "sha256": "c3ea3799d399dd559a7032fa9eddec577024f501e783583f9254cd4534e2e809"
+      },
+      "tests/control.rs": {
+        "lines": 4,
+        "sha256": "d7ec0f39a02c0a234158ffc4411da878ce5f6dadfad9f9c3119befada6cd8f0c"
+      },
+      "workload/Cargo.lock": {
+        "lines": 6,
+        "sha256": "d746b4c33dcd61c4e5144be33068f2ae7d092ba1aee9d60d4da75dc414c0d2fd"
+      },
+      "workload/Cargo.toml": {
+        "lines": 6,
+        "sha256": "89ebd3b3221ff765cb844a82f2296aa37747dc9078cf1a704d139e83e382eb58"
+      }
+    },
+    "inventory": "partial",
+    "recipes": [
+      [],
+      [
+        "recipes/stream.py"
+      ],
+      [
+        "recipes/stream.py",
+        "recipes/archive.py"
+      ],
+      [
+        "recipes/stream.py",
+        "recipes/archive.py",
+        "recipes/sign.py"
+      ],
+      [
+        "recipes/store.py"
+      ],
+      [
+        "recipes/engine.py"
+      ],
+      [
+        "recipes/engine.py",
+        "recipes/compose.yaml"
+      ]
+    ],
+    "services": [
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "local Docker engine",
+      "local Docker engine"
+    ],
+    "tools": [
+      "Linux",
+      "Python",
+      "Python + zlib",
+      "Python + zlib + OpenSSL",
+      "Nix",
+      "Docker",
+      "Docker + Compose"
+    ]
+  },
+  "controls": {
+    "0": [
+      "exit23",
+      "single_marker",
+      "missing",
+      "cleanup"
+    ],
+    "1": [
+      "exit23",
+      "single_marker",
+      "missing",
+      "cleanup",
+      "source_removed"
+    ],
+    "2": [
+      "exit23",
+      "single_marker",
+      "missing",
+      "cleanup",
+      "deterministic"
+    ],
+    "3": [
+      "exit23",
+      "single_marker",
+      "missing",
+      "cleanup",
+      "modified",
+      "missing_signature",
+      "wrong_key"
+    ],
+    "4": [
+      "exit23",
+      "single_marker",
+      "missing",
+      "cleanup",
+      "empty_import"
+    ],
+    "5": [
+      "exit23",
+      "single_marker",
+      "missing",
+      "cleanup",
+      "state"
+    ],
+    "6": [
+      "exit23",
+      "single_marker",
+      "missing",
+      "cleanup",
+      "state"
+    ]
+  },
+  "dirty": null,
+  "host": {
+    "arch": "x86_64",
+    "cpu": "Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz",
+    "filesystem": "tmpfs",
+    "kernel": "6.6.162-2-MANJARO",
+    "libc": [
+      "glibc",
+      "2.44"
+    ],
+    "memory_B": 33618550784,
+    "os": "Manjaro Linux",
+    "parallel": 8,
+    "tools": {
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "cc": "cc (GCC) 16.2.1 20260810",
+      "compose": "Docker Compose version 5.7.1",
+      "docker": "Docker version 29.9.3, build 5457199aa5",
+      "gzip": "gzip 1.15",
+      "ld": "GNU ld (GNU Binutils) 2.47",
+      "make": "GNU Make 4.4.1",
+      "nix": "nix (Nix) 2.24.9",
+      "openssl": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+      "python": "3.14.10",
+      "readelf": "GNU readelf (GNU Binutils) 2.47",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "tar": "tar (GNU tar) 1.35",
+      "zlib": "1.4"
+    },
+    "virtualization": "none"
+  },
+  "key_setup_ns": 9690405,
+  "load_end": [
+    4.25048828125,
+    3.033203125,
+    2.4365234375
+  ],
+  "load_start": [
+    3.521484375,
+    2.74267578125,
+    2.3203125
+  ],
+  "payload": {
+    "executable_B": 1433176,
+    "interpreter": [],
+    "libraries": [],
+    "sha256": "5a165ee67437b1c03ddf27e5fd3e72fb19c7d03294b702cd92b2f74cda40c54f",
+    "source_B": 13,
+    "source_sha256": "536e506bb90914c243a12b397b9a998f85ae2cbd9ba02dfd03a9e155ca5ca0f4",
+    "static": true,
+    "stripped": false,
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "private_docker": true,
+  "protocol": 1,
+  "public_B": 178,
+  "raw_sha256": "fde0796b307d01140f11a28532721f46334306774163a302ebe69a316b35cab9",
+  "requested": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "revision": null,
+  "run": "28745a4668864fe8b25224066568c8d2",
+  "runtime": {
+    "cleanup_ns": 56997545,
+    "construction_ns": 62115166,
+    "engine_B": 1433176,
+    "export_B": 1454592,
+    "image": "sha256:569c710164e1fae612e0cc395933118523beefd19f5cccf3efdf4ff87df9b828",
+    "layers": [
+      "sha256:be65de8be3469e278721af8c88257e74914a0dd8e0ea39eb1fffffdd67309f6b"
+    ],
+    "removed": true,
+    "rootfs_tar_B": 1443840,
+    "server": "29.9.3",
+    "tag": "noware-23ea5245af8c49a1844f4280701f165a:local"
+  },
+  "schema": 1,
+  "seed": 27122026,
+  "utc": "2026-12-27T20:40:53.047431+00:00"
+}
