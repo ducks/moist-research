@@ -1,0 +1,99 @@
+{
+  "builds": [
+    {
+      "command": "cargo build --frozen --release --target x86_64-unknown-linux-gnu --target-dir target",
+      "flags": "-C target-feature=+crt-static",
+      "ns": 140847218,
+      "status": 0
+    }
+  ],
+  "chunk": 16384,
+  "complete": true,
+  "controls": {
+    "gzip": [
+      "exit23",
+      "single_marker",
+      "missing",
+      "identity",
+      "cleanup"
+    ],
+    "raw": [
+      "exit23",
+      "single_marker",
+      "missing",
+      "identity",
+      "cleanup"
+    ]
+  },
+  "host": {
+    "arch": "x86_64",
+    "cpu": "Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz",
+    "filesystem": "tmpfs",
+    "kernel": "6.6.162-2-MANJARO",
+    "libc": [
+      "glibc",
+      "2.44"
+    ],
+    "memory_B": 33618550784,
+    "os": "Manjaro Linux",
+    "parallel": 8,
+    "tools": {
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "cc": "cc (GCC) 16.2.1 20260810",
+      "compose": "Docker Compose version 5.7.1",
+      "docker": "Docker version 29.9.3, build 5457199aa5",
+      "gzip": "gzip 1.15",
+      "ld": "GNU ld (GNU Binutils) 2.47",
+      "make": "GNU Make 4.4.1",
+      "nix": "nix (Nix) 2.24.9",
+      "openssl": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+      "python": "3.14.10",
+      "readelf": "GNU readelf (GNU Binutils) 2.47",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "tar": "tar (GNU tar) 1.35",
+      "zlib": "1.4"
+    },
+    "virtualization": "none"
+  },
+  "payload": {
+    "executable_B": 1433176,
+    "interpreter": [],
+    "libraries": [],
+    "sha256": "5a165ee67437b1c03ddf27e5fd3e72fb19c7d03294b702cd92b2f74cda40c54f",
+    "source_B": 13,
+    "source_sha256": "536e506bb90914c243a12b397b9a998f85ae2cbd9ba02dfd03a9e155ca5ca0f4",
+    "static": true,
+    "stripped": false,
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "rates": [
+    60,
+    80,
+    90,
+    100,
+    150,
+    400,
+    500,
+    525,
+    550,
+    575,
+    600,
+    700,
+    1000
+  ],
+  "raw_sha256": "255e7d68bc271e9abdb738a1f6d00196f16975bf759054b8d1811d224908300f",
+  "run": "link-60e2f057dd9c4b96a71f1ba45752ffb8",
+  "schema": 1,
+  "seed": 27122027,
+  "sources": {
+    "harness/core.py": "6c88fd37ee070ba820074665b8851ddcd8c602eb01f5010ca4b85578c6f9687d",
+    "link/protocol.md": "dde8f7538a68e62d266d109f135a5d4121ccea0ca72df6c0b66e18567146bcce",
+    "link/run.py": "8164937217381f6be2f4334605f274f0f3393372da959993888468d5ce3371ea",
+    "recipes/archive.py": "be69c163d34b668bc76b72b0119da48a51ccc9b63ad1593092f69c4d1abb206c",
+    "tests/control.rs": "d7ec0f39a02c0a234158ffc4411da878ce5f6dadfad9f9c3119befada6cd8f0c",
+    "workload/Cargo.lock": "d746b4c33dcd61c4e5144be33068f2ae7d092ba1aee9d60d4da75dc414c0d2fd",
+    "workload/Cargo.toml": "89ebd3b3221ff765cb844a82f2296aa37747dc9078cf1a704d139e83e382eb58",
+    "workload/src/main.rs": "536e506bb90914c243a12b397b9a998f85ae2cbd9ba02dfd03a9e155ca5ca0f4"
+  },
+  "utc": "2026-12-27T22:57:48.672364+00:00"
+}
