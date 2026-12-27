@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <title>Median time from local transfer through exit in milliseconds</title>
+  <rect width="900" height="600" fill="white"/>
+  <g fill="#1014d8" font-family="monospace" font-size="30">
+    <text x="70" y="69" font-weight="bold">LOCAL DELIVERY / MEDIAN (ms)</text>
+    <path stroke="#1014d8" stroke-opacity=".25" fill="none" d="M70 100V512M245 100V512M420 100V512M595 100V512M770 100V512"/>
+    <path stroke="#1014d8" stroke-width="2" d="M70 512H770"/>
+    <g text-anchor="middle">
+      <text x="70" y="555">0</text><text x="245" y="555">5</text><text x="420" y="555">10</text>
+      <text x="595" y="555">15</text><text x="770" y="555">20</text>
+    </g>
+    <text x="79" y="145">File copy</text>
+    <rect x="70" y="163" width="37.29" height="42"/><text x="124" y="195">1.07</text>
+    <text x="79" y="279">Gzip archive</text>
+    <rect x="70" y="297" width="458.24" height="42"/><text x="545" y="329">13.09</text>
+    <text x="79" y="413">Signed gzip archive</text>
+    <rect x="70" y="431" width="640.51" height="42"/><text x="727" y="463">18.30</text>
+  </g>
+</svg>
