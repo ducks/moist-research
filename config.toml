@@ -3,8 +3,6 @@ title = "Moist Research"
 description = "An independent research lab in Portland, Oregon. Occasionally, our findings are useful."
 generate_feeds = false
 feed_filenames = ["atom.xml"]
-# Remove this exclusion when publishing the Manpower draft.
-ignored_static = ["illustrations/manpower.svg", "downloads/manpower/**"]
 [extra]
 motto = "How hard can it be?"
 github = "https://github.com/ducks"

@@ -50,6 +50,6 @@ The reuse study lives under static/downloads/noware/reuse/. Each batch clock is 
 
 ## Manpower
 
-EXP–013 lives at /manpower/. While it is a draft, config.toml excludes its plate and four CSVs from static output. Remove the Manpower ignored_static entry together with clearing the draft flag. Run make check and verify the 22 envelopes against correspondence.csv before publication.
+EXP–013 lives at /manpower/. Keep the plate and four CSVs with the article. Run make check and verify the 22 envelopes against correspondence.csv when updating it.
 
 The December 29 study is in the separate manpower checkout at 12ed883. The two project totals and six snapshots come from reports/milestone-0/. Join research/feedback/feedback.csv to inspection.csv by reply blob. Join research/review/cases.csv to observations.csv by case to identify the reviewer with the note. Include preparation once per note. Keep raw mail, addresses, agent packets and local caches out of the archive.

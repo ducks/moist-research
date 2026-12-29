@@ -2,7 +2,7 @@
 title = "Manpower"
 description = "An inquiry into the cost of asking for a second draft."
 path = "manpower"
-draft = true
+draft = false
 weight = 13
 
 [extra]
