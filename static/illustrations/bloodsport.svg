@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <title>Bloodsport 01 · Ports passing all 51 calls by task</title>
+  <rect width="900" height="600" fill="white"/>
+  <g fill="#1014d8" font-family="monospace" font-size="30">
+    <text x="48" y="76" font-weight="bold">BLOODSPORT 01 / PYTHON TO BLOOD</text>
+    <path stroke="#1014d8" stroke-width="2" d="M48 106H852M48 474H852"/>
+    <text x="76" y="162" text-anchor="middle">01</text>
+    <text x="144" y="162" text-anchor="middle">02</text>
+    <text x="212" y="162" text-anchor="middle">03</text>
+    <text x="280" y="162" text-anchor="middle">04</text>
+    <text x="348" y="162" text-anchor="middle">05</text>
+    <text x="416" y="162" text-anchor="middle">06</text>
+    <text x="484" y="162" text-anchor="middle">07</text>
+    <text x="552" y="162" text-anchor="middle">08</text>
+    <text x="620" y="162" text-anchor="middle">09</text>
+    <text x="688" y="162" text-anchor="middle">10</text>
+    <text x="756" y="162" text-anchor="middle">11</text>
+    <text x="824" y="162" text-anchor="middle">12</text>
+    <text x="48" y="215">vincentkoc/blood-anything</text><text x="852" y="215" text-anchor="end">8 / 12</text>
+    <rect x="50" y="235" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="#1014d8"/>
+    <rect x="118" y="235" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="#1014d8"/>
+    <rect x="186" y="235" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="#1014d8"/>
+    <rect x="254" y="235" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="#1014d8"/>
+    <rect x="322" y="235" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="#1014d8"/>
+    <rect x="390" y="235" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="#1014d8"/>
+    <rect x="458" y="235" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="#1014d8"/>
+    <rect x="526" y="235" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="#1014d8"/>
+    <rect x="594" y="235" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="white"/>
+    <rect x="662" y="235" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="white"/>
+    <rect x="730" y="235" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="white"/>
+    <rect x="798" y="235" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="white"/>
+    <text x="48" y="360">lw-xiong/blood-anything</text><text x="852" y="360" text-anchor="end">7 / 12</text>
+    <rect x="50" y="380" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="#1014d8"/>
+    <rect x="118" y="380" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="#1014d8"/>
+    <rect x="186" y="380" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="white"/>
+    <rect x="254" y="380" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="white"/>
+    <rect x="322" y="380" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="#1014d8"/>
+    <rect x="390" y="380" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="#1014d8"/>
+    <rect x="458" y="380" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="#1014d8"/>
+    <rect x="526" y="380" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="#1014d8"/>
+    <rect x="594" y="380" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="#1014d8"/>
+    <rect x="662" y="380" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="white"/>
+    <rect x="730" y="380" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="white"/>
+    <rect x="798" y="380" width="52" height="52" stroke="#1014d8" stroke-width="3" fill="white"/>
+    <rect x="48" y="514" width="32" height="32"/>
+    <text x="100" y="540">All 51 calls matched</text>
+    <rect x="522" y="514" width="32" height="32" fill="white" stroke="#1014d8" stroke-width="3"/>
+    <text x="574" y="540">No working port</text>
+  </g>
+</svg>

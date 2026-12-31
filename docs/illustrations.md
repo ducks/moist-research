@@ -17,6 +17,7 @@ The master PNGs in assets/source/ were generated with OpenAI image generation. T
 | 11 | anyware | Two routes for the same release, local HTTP and simulated USB (authored directly in static/illustrations/anyware.svg) |
 | 12 | noware | Median local delivery through exit for copy and two archives, drawn directly in static/illustrations/noware.svg |
 | 13 | manpower | Replies about semantic newlines, grouped by other work in the message (authored directly in static/illustrations/manpower.svg) |
+| 14 | bloodsport | Python ports passing all 51 calls by task (authored directly in static/illustrations/bloodsport.svg) |
 
 ## Production procedure
 
