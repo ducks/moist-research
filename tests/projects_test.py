@@ -49,6 +49,31 @@ class ProjectTest(unittest.TestCase):
             projects.stage(self.site, {"demo": spec}, ("demo", self.site.parent))
             self.assertTrue((self.site / "demo/index.html").is_file())
 
+    def test_article(self):
+        data, spec = fixture("evidence/results.csv")
+        spec["mode"] = "article"
+        data["article.html"] = b'<a href="evidence/results.csv">Results</a>'
+        manifest = json.loads(data["project.json"])
+        manifest["files"]["article.html"] = sha256(data["article.html"]).hexdigest()
+        data["project.json"] = json.dumps(manifest).encode()
+        spec["sha256"] = sha256(data["project.json"]).hexdigest()
+        folder = self.site / "demo"
+        folder.mkdir()
+        page = folder / "index.html"
+        page.write_text("original")
+        with patch("projects.fetch", lambda url, limit: data[url.removeprefix(spec["source"])]):
+            with self.assertRaises(ValueError):
+                projects.stage(self.site, {"demo": spec})
+            self.assertEqual(page.read_text(), "original")
+            self.assertFalse((folder / "evidence").exists())
+            page.write_text('before<div id="project-demo">fallback</div>after')
+            projects.stage(self.site, {"demo": spec})
+            self.assertEqual(page.read_text(), 'before<div id="project-demo">' +
+                             data["article.html"].decode() + '</div>after')
+            self.assertEqual((folder / "evidence/results.csv").read_bytes(), b"body{}")
+            with self.assertRaises(ValueError):
+                projects.stage(self.site, {"demo": spec})
+
     def test_invalid_path_or_changed_data(self):
         for name in ["../a", "/a", "a//b", "a%2fb", "CNAME", "ok", "stale"]:
             data, spec = fixture(name)

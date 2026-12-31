@@ -23,8 +23,10 @@ def registry(path):
     for slug, spec in projects.items():
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
             raise ValueError(f"invalid mount {slug!r}")
-        if not isinstance(spec, dict) or set(spec) != {"enabled", "source", "sha256"}:
+        if not isinstance(spec, dict) or set(spec) - {"mode"} != {"enabled", "source", "sha256"}:
             raise ValueError(f"{slug} needs enabled, source and sha256")
+        if "mode" in spec and spec["mode"] != "article":
+            raise ValueError(f"invalid project mode for {slug}")
         if type(spec["enabled"]) is not bool or not re.fullmatch(
             r"https://[a-zA-Z0-9.-]+/(?:[a-zA-Z0-9_-]+/)*", spec["source"]
         ) or not re.fullmatch("[0-9a-f]{64}", spec["sha256"]):
@@ -87,14 +89,33 @@ def stage(site, projects, local=None):
                 print(f"Disabled project /{slug}/")
                 continue
             mount = site / slug
-            if mount.exists() or mount.is_symlink():
+            article = spec.get("mode") == "article"
+            if mount.is_symlink() or (mount.exists() and not article):
                 raise ValueError(f"archive already contains /{slug}/")
             dest = Path(tmp) / slug
             materialize(dest, spec, read)
-            ready.append((dest, mount))
+            if article:
+                page = mount / "index.html"
+                evidence = mount / "evidence"
+                if not page.is_file() or page.is_symlink() or evidence.exists() or evidence.is_symlink():
+                    raise ValueError(f"missing article or existing evidence for {slug}")
+                marker = f'<div id="project-{slug}">'
+                html = page.read_text()
+                before, opening, rest = html.partition(marker)
+                _, closing, after = rest.partition("</div>")
+                if not opening or not closing or marker in after or not (dest / "evidence").is_dir():
+                    raise ValueError(f"invalid article slot or evidence for {slug}")
+                fragment = (dest / "article.html").read_text()
+                if not fragment.strip():
+                    raise ValueError(f"empty article for {slug}")
+                rendered = Path(tmp) / f"{slug}.html"
+                rendered.write_text(before + opening + fragment + closing + after)
+                ready.extend([(dest / "evidence", evidence), (rendered, page)])
+            else:
+                ready.append((dest, mount))
         for dest, mount in ready:
             dest.rename(mount)
-            print(f"Staged /{mount.name}/")
+            print(f"Staged /{mount.relative_to(site)}")
 
 
 def main():
