@@ -7,6 +7,7 @@ weight = 12
 
 [extra]
 accession = "012"
+project_mount = "noware-lab"
 department = "experimental-software-engineering"
 status = "in-progress"
 featured = false
