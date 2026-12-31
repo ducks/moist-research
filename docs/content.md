@@ -10,6 +10,10 @@ Optional fields include related (a list of published experiment slugs), reposito
 
 Each homepage load selects one published experiment at random. The browser remembers its slug for the tab session to avoid an immediate repeat when another record is available. With storage disabled, draws are independent. Only one published record may set featured = true. This is the fallback for browsers without JavaScript. If none is marked, the first published record by weight serves as the fallback. The full list lives at /research/.
 
+For a standalone site that needs a different path from its experiment slug, set
+`project_mount` under `[extra]` to the corresponding key in `data/projects.toml`.
+The project link appears when the registry entry is enabled.
+
 ## Publications
 
 Run make publication NAME="Preliminary Findings". The generated bundle defaults to field notes. Set publication_type and a unique publication_id (for example MR-TR-002 for a technical report), author and a positive integer revision. Set experiment to a research slug for automatic cross-links. The description supplies the abstract. Use external_url to credit an external original. Use history for a list of revision notes.
