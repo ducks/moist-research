@@ -140,3 +140,17 @@ hash when updating its HTML. The archive policy stays independent.
 For production use HTTPS, a dedicated database and the public profile.
 Never point this route at a local research instance. Review the game's
 docs/deployment.md before rollout.
+
+### Article imports
+
+Set `mode = "article"` in data/projects.toml when the archive already owns
+the route. For example, [noware] keeps EXP–012 at /noware/. The reviewed
+project must include article.html and an evidence/ directory in project.json.
+Only the fragment and evidence enter the archive. The standalone index and
+stylesheet remain at the project origin.
+
+Place a single `<div id="project-noware">` in the article with fallback
+content and a closing div. Substitute the registry key for noware and keep
+the fallback free of nested divs. The importer preserves the anchor and
+replaces the contents after verifying the pinned release. Use relative
+evidence/ links. Local Zola builds show the fallback until assembly.

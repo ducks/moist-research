@@ -18,9 +18,8 @@
 {% if x.guide_links %}{% for link in x.guide_links %}<a class="button" href="#{{ link.target }}">{{ link.label }} ↓</a> {% endfor %}{% endif %}
 {% if x.application_available %}<a class="button out" href="{{ x.application_url }}">{{ x.application_label }}</a>{% endif %}
 {% set projects = load_data(path="data/projects.toml") %}
-{% set mount = x.project_mount | default(value=page.slug) %}
-{% if mount in projects and projects[mount].enabled %}
-<a class="button out" href="/{{ mount }}/">Project website</a>
+{% if page.slug in projects and projects[page.slug].enabled and not projects[page.slug].mode %}
+<a class="button out" href="/{{ page.slug }}/">Project website</a>
 {% elif x.project_url %}<a class="button out" href="{{ x.project_url }}">Project website</a>{% endif %}
 {% if x.repository_url %}<a class="button out" href="{{ x.repository_url }}">Source code</a>{% endif %}
 {% if x.documentation_url %}<a class="button out" href="{{ x.documentation_url }}">Documentation</a>{% endif %}

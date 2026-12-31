@@ -10,7 +10,8 @@ enabled = true
 source = "https://ducks.github.io/rattle-lab/"
 sha256 = "4e4f1f43c3905daa90c829110ef1a26cd688973b6e1cbe2d17132c627a1df59a"
 
-[noware-lab]
+[noware]
+mode = "article"
 enabled = true
 source = "https://ducks.github.io/noware/"
-sha256 = "33d57d88e41adfc2d43acc159fd03f2936a3e31228e8f7270d3860bd9ab3ef83"
+sha256 = "930c596e1e4da4d061ef5360f9d0fbc2ab36eaed53fc2ee80fbeb2e7d3228be3"

@@ -888,3 +888,53 @@ ol li::marker {
     animation: none !important;
   }
 }
+
+.prose .study {
+  margin: 2em 0;
+  border-top: var(--rule);
+  padding-top: 1em;
+}
+.prose .study aside,
+.prose .study nav {
+  font: 0.85em var(--mono);
+  color: var(--blue);
+}
+.prose .study h2 {
+  margin-top: 0.3em;
+}
+.prose .study ol {
+  list-style: none;
+  padding: 0;
+}
+.prose .study li {
+  display: grid;
+  grid-template-columns: 9em 1fr auto;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.9em;
+}
+.prose .study strong {
+  font: 1em var(--mono);
+  text-align: right;
+  min-width: 12ch;
+}
+.prose .study i {
+  height: 0.8em;
+  background: var(--blue);
+}
+.prose .study nav {
+  display: flex;
+  gap: 0.8em;
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  .prose .study li {
+    grid-template-columns: 1fr auto;
+    margin-bottom: 0.8em;
+  }
+  .prose .study i {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    height: 0.5em;
+  }
+}

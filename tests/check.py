@@ -14,7 +14,7 @@ from projects import registry
 
 # Enabled project indexes are checksum-verified during Pages assembly after Zola.
 mounts = {f"/{slug}/" for slug, spec in registry(Path("data/projects.toml")).items()
-          if spec["enabled"]}
+          if spec["enabled"] and spec.get("mode") != "article"}
 public = Path("public")
 base = config["base_url"]
 data, papers = catalog()
@@ -65,22 +65,13 @@ class Page(HTMLParser):
 
 
 pages = {p.path: p for p in map(Page, sorted(public.rglob("*.html")))}
-project_links = {}
-for slug, record in records("research").items():
-    mount = record["extra"].get("project_mount", slug)
-    if "project_mount" in record["extra"]:
-        assert mount in registry(Path("data/projects.toml")), mount
-    if f"/{mount}/" in mounts and not record.get("draft"):
-        route = record_path("research", slug, record)
-        project_links[route] = f"/{mount}/"
-        assert project_links[route] in pages[route].links, route
 for p in pages.values():
     for link in p.links:
         ref = urlsplit(urljoin(base + p.path, link))
         if ref.netloc != urlsplit(base).netloc:
             continue
         path = unquote(ref.path)
-        if path == project_links.get(p.path) and link == path:
+        if path in mounts and p.path == "/research" + path and link == path:
             continue
         assert path in pages or (public / path.lstrip("/")).is_file(), (p.path, link)
         if ref.fragment and path in pages:
@@ -89,6 +80,8 @@ for section in ("research", "publications"):
     for slug, record in records(section).items():
         path = record_path(section, slug, record)
         assert (path in pages) == (not record.get("draft")), path
+        if section == "research" and path in pages and f"/{slug}/" in mounts:
+            assert f"/{slug}/" in pages[path].links, path
         if record.get("draft"):
             assert path not in (public / "sitemap.xml").read_text()
         elif record["extra"].get("featured"):
@@ -142,6 +135,7 @@ route = "/noware/"
 assert next(x for x in data["experiments"] if x["slug"] == "noware")["url"] == route
 assert all(route in pages[parent].links for parent in ["/", "/research/", "/departments/"])
 assert route not in mounts and "/anyware/" in pages[route].links
+assert "project-noware" in pages[route].ids and "/noware-lab/" not in pages[route].links
 folder = public / "downloads/noware"
 names = {"manifest.json", "trials.jsonl", "summary.csv", "protocol.md", "report.md", "noware.tar.gz"}
 assert all("/downloads/noware/" + name in pages[route].links for name in names | {"SHA256SUMS"})
