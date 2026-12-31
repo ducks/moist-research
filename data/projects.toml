@@ -14,7 +14,7 @@ sha256 = "48fcc8a39397d6d1c41f9eb15bf0fcdbbb84e514c3a781fcdd9f87e3c8417722"
 mode = "article"
 enabled = true
 source = "https://ducks.github.io/noware/"
-sha256 = "930c596e1e4da4d061ef5360f9d0fbc2ab36eaed53fc2ee80fbeb2e7d3228be3"
+sha256 = "361dbc0c1dd45b618a6cb1270756e9f7fe802cc489f05b3419834d7cf567c9f3"
 
 [bloodsport]
 # Pin the last archive manifest so later site updates cannot retire old links.
