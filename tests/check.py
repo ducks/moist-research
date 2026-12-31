@@ -14,7 +14,7 @@ from projects import registry
 
 # Enabled project indexes are checksum-verified during Pages assembly after Zola.
 mounts = {f"/{slug}/" for slug, spec in registry(Path("data/projects.toml")).items()
-          if spec["enabled"] and spec.get("mode") != "article"}
+          if spec["enabled"] and not spec.get("mode")}
 public = Path("public")
 base = config["base_url"]
 data, papers = catalog()
@@ -76,6 +76,9 @@ for p in pages.values():
         assert path in pages or (public / path.lstrip("/")).is_file(), (p.path, link)
         if ref.fragment and path in pages:
             assert unquote(ref.fragment) in pages[path].ids, (p.path, link)
+for slug, spec in registry(Path("data/projects.toml")).items():
+    if spec.get("mode") == "redirect" and spec["enabled"]:
+        assert spec["source"] in pages[f"/research/{slug}/"].links
 for section in ("research", "publications"):
     for slug, record in records(section).items():
         path = record_path(section, slug, record)

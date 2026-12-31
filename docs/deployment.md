@@ -154,3 +154,9 @@ content and a closing div. Substitute the registry key for noware and keep
 the fallback free of nested divs. The importer preserves the anchor and
 replaces the contents after verifying the pinned release. Use relative
 evidence/ links. Local Zola builds show the fallback until assembly.
+
+## Moved projects
+
+Bloodsport lives at https://bloodsport.getmoist.dev/ . Keep the editorial record at /research/bloodsport/. The redirect mode uses data/bloodsport-legacy.json, the final manifest from the old archive mount. Its digest stays pinned to the original release. Each old HTML page gets a canonical link and immediate HTML refresh to the same relative path at the project origin. Evidence downloads and LICENSE.txt remain available at the old paths with their original checksums. Future project pages have no archive copy.
+
+To test before deployment, run make check, copy public into a temporary directory and stage the local project there with python3 scripts/projects.py "$preview/site" --local bloodsport ../bloodsport/dist/pages.
