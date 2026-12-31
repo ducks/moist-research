@@ -15,7 +15,7 @@ question = "What does it cost to deliver a program that does nothing?"
 finding = "On one Linux machine, a signed archive moved 58% fewer bytes than a file copy and took 17.2 milliseconds longer to deliver."
 summary = "We wrote 13 bytes of Rust, built the program once and timed seven ways to get it to quit."
 start_date = "2026-12-27"
-updated = "2026-12-30"
+updated = "2026-12-31"
 figure_number = "12"
 figure_title = "Time to Nothing"
 figure_asset = "illustrations/noware.svg"
@@ -23,7 +23,7 @@ figure_alt = "Median local delivery through exit took 1.07 ms for a file copy, 1
 caption = "30 trials per method"
 width = 900
 height = 600
-guide_links = [{ label = "See the measurements", target = "delivery" }, { label = "Scale and load", target = "project-noware" }, { label = "Repeat the experiment", target = "reproduction" }]
+guide_links = [{ label = "See the measurements", target = "delivery" }, { label = "Scale, load and deployment", target = "project-noware" }, { label = "Repeat the experiment", target = "reproduction" }]
 related = ["anyware", "bloodwork"]
 +++
 
@@ -160,7 +160,7 @@ For a fresh run, see `reuse/README.md` in the archive.
 
 [All recipient counts](/downloads/noware/reuse/report.md) · [Summary CSV](/downloads/noware/reuse/summary.csv) · [Batch JSONL](/downloads/noware/reuse/batches.jsonl) · [Run manifest](/downloads/noware/reuse/manifest.json) · [Protocol](/downloads/noware/reuse/protocol.md)
 
-<div id="project-noware"><p>See the <a href="https://github.com/ducks/noware/tree/main/scale">Scale</a> and <a href="https://github.com/ducks/noware/tree/main/load">Load</a> studies in the project repository.</p></div>
+<div id="project-noware"><p>See the <a href="https://github.com/ducks/noware/tree/main/scale">Scale</a>, <a href="https://github.com/ducks/noware/tree/main/load">Load</a> and <a href="https://github.com/ducks/noware/tree/main/deploy">Deployment</a> studies in the project repository.</p></div>
 
 ## Reproduction
 
