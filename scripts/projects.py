@@ -25,7 +25,7 @@ def registry(path):
             raise ValueError(f"invalid mount {slug!r}")
         if not isinstance(spec, dict) or set(spec) - {"mode"} != {"enabled", "source", "sha256"}:
             raise ValueError(f"{slug} needs enabled, source and sha256")
-        if "mode" in spec and spec["mode"] != "article":
+        if "mode" in spec and spec["mode"] not in {"article", "redirect"}:
             raise ValueError(f"invalid project mode for {slug}")
         if type(spec["enabled"]) is not bool or not re.fullmatch(
             r"https://[a-zA-Z0-9.-]+/(?:[a-zA-Z0-9_-]+/)*", spec["source"]
@@ -56,6 +56,19 @@ def materialize(dest, spec, read):
         if (not all(re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", part)
                     for part in name.split("/")) or name.lower() in {"cname", "project.json"}):
             raise ValueError(f"invalid project path {name!r}")
+        if spec.get("mode") == "redirect" and name.split("/")[-1] == "index.html":
+            url = spec["source"] + name.removesuffix("index.html")
+            path = dest / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(
+                f'<!doctype html><html lang="en"><meta charset="utf-8">'
+                f'<title>Project moved</title><link rel="canonical" href="{url}">'
+                f'<meta http-equiv="refresh" content="0; url={url}">'
+                f'<p>Project moved to <a href="{url}">{url}</a>.</p></html>'
+            )
+            continue
+        if spec.get("mode") == "redirect" and "/evidence/" not in name and name != "LICENSE.txt":
+            continue
         data = checked(name, digest, remaining)
         remaining -= len(data)
         path = dest / name
@@ -93,6 +106,15 @@ def stage(site, projects, local=None):
             if mount.is_symlink() or (mount.exists() and not article):
                 raise ValueError(f"archive already contains /{slug}/")
             dest = Path(tmp) / slug
+            if spec.get("mode") == "redirect":
+                legacy = Path("data") / f"{slug}-legacy.json"
+                fetch_file = read
+
+                def read(name, limit):
+                    if name == "project.json":
+                        return legacy.read_bytes()
+                    return fetch_file(name, limit)
+
             materialize(dest, spec, read)
             if article:
                 page = mount / "index.html"

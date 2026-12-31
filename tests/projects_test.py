@@ -49,6 +49,14 @@ class ProjectTest(unittest.TestCase):
             projects.stage(self.site, {"demo": spec}, ("demo", self.site.parent))
             self.assertTrue((self.site / "demo/index.html").is_file())
 
+    def test_redirects_keep_evidence(self):
+        data, spec = fixture("runs/one/evidence/result.json")
+        spec["mode"] = "redirect"
+        dest = self.site / "demo"
+        projects.materialize(dest, spec, lambda name, limit: data[name])
+        self.assertIn('content="0; url=https://example.org/demo/"', (dest / "index.html").read_text())
+        self.assertEqual((dest / "runs/one/evidence/result.json").read_bytes(), b"body{}")
+
     def test_article(self):
         data, spec = fixture("evidence/results.csv")
         spec["mode"] = "article"

@@ -17,6 +17,8 @@ source = "https://ducks.github.io/noware/"
 sha256 = "930c596e1e4da4d061ef5360f9d0fbc2ab36eaed53fc2ee80fbeb2e7d3228be3"
 
 [bloodsport]
+# Pin the last archive manifest so later site updates cannot retire old links.
+mode = "redirect"
 enabled = true
-source = "https://ducks.github.io/bloodsport/"
+source = "https://bloodsport.getmoist.dev/"
 sha256 = "33231e73a37de88968b9de00cab2939b72d2492bb529c3ef37f82cac01bb17b3"
