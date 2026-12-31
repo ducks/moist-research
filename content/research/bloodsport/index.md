@@ -12,6 +12,13 @@ featured = false
 question = "Can it port twelve Python functions to Blood?"
 finding = "One tool ported eight. The other ported seven. Every completed port passed all 51 calls."
 summary = "Two pilot studies of automatic Python ports and the tools that check them."
+figure_number = "14"
+figure_title = "Twelve Python functions"
+figure_asset = "illustrations/bloodsport.svg"
+figure_alt = "Both tools passed tasks 01, 02 and 05 through 08. Only vincentkoc passed 03 and 04. Only lw-xiong passed 09. Neither passed 10 through 12."
+caption = "Each filled square marks a port that matched Python on all 51 calls."
+width = 900
+height = 600
 related = ["bloodwork"]
 repository_url = "https://github.com/ducks/bloodsport"
 +++
